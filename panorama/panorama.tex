@@ -1,0 +1,953 @@
+\documentclass{hipatia}
+
+\usepackage{lipsum}
+
+%%% Meus pacotes
+\usepackage{faktor}
+%\usepackage[all]{xy} % incompatível com lualatex (xypdf); não é usado
+
+\usepackage{tikz}
+\usetikzlibrary{braids,calc,arrows.meta,positioning}
+\usetikzlibrary{knots}
+
+\usepackage{graphicx} % usado para clarear figura
+\usepackage{transparent} % usado para clarear figura
+
+%%%
+
+
+%Use \DeclareMathOperator para definir novos
+% operadores para o modo matemático
+\DeclareMathOperator{\sen}{sen}
+
+%Evite numerar teoremas
+%Prefira nomeá-los
+%Use os ambientes abaixo
+\newtheorem*{theorem*}{Teorema}
+\newtheorem*{lemma*}{Lema}
+
+% Evite títulos muito longos
+\title{Das tranças às matrizes}
+% Se for necessário diminuir a fonte do título 
+% para caber no quadro, use
+% \title{ \fontsize{28}{28}\selectfont Uma Nova Demonstração do\\  \fontsize{28}{28}\selectfont Teorema de Pitágoras}
+
+% O Subtítulo é o nome da seção da revista
+% Deve ser uma palavra de origem grega
+\subtitle{Panorama}
+\author{Oscar Ocampo}
+% A data não é necessária
+%\date{October 2023}
+% Não se preocupe com a numeração
+% das páginas ou com o número da edição
+
+\begin{document}
+
+\setcounter{page}{\panoramapage}
+\maketitle
+
+A teoria de tranças é particularmente versátil: a partir de um objeto visualmente simples, surgem conexões com diferentes temas da Matemática, como topologia, álgebra e geometria. Neste \textsc{Panorama}, acompanharemos uma trança com três fios e veremos como ela nos conduz a grupos e matrizes, aos números de Fibonacci e à razão áurea, à dinâmica, aos sólidos platônicos, às simetrias dos cristais e à teoria dos nós.
+
+\section{Introdução}
+
+
+Tranças fazem parte de nossa experiência visual desde muito antes de aparecerem como objetos matemáticos.  Elas estão no cabelo, em cordas, em tecidos, em objetos decorativos e em muitas outras situações nas quais  diferentes fios se entrelaçam. 
+
+
+\begin{figure}[htb!]
+\centering
+\texttransparent{0.8}{\includegraphics[width=0.90\columnwidth]{RB2.png}} % Aqui a figura com transparência 0.8, , usar essa linha para a versão impressa
+%\includegraphics[width=0.90\columnwidth]{RB2.png} % Aqui a figura original, usar essa linha para a versão online
+\caption{Fotografia da série \href{https://roberiobraga.squarespace.com/new-page-3}{\emph{Tranças Barrocas}}, realizada em Salvador (Bahia), por Robério Braga. Reprodução autorizada pelo fotógrafo.} % uso de hyperlink aqui
+%\caption{Fotografia da série \emph{Tranças Barrocas}, realizada em Salvador (Bahia), por Robério Braga. Reprodução autorizada pelo fotógrafo.}
+\label{fig:RB}
+\end{figure}
+
+
+
+%%%%
+
+Na Figura~\ref{fig:RB}, a trança aparece em um contexto cotidiano e cultural, antes da abstração matemática que desenvolveremos a seguir. À primeira vista, uma trança parece ser apenas uma forma de entrelaçamento ou um objeto concreto.
+
+\medskip
+
+Para um matemático, porém, ela sugere imediatamente algumas perguntas: 
+\begin{itemize}
+    \item O que devemos considerar essencial em uma trança? 
+    \item A forma exata de cada fio importa? 
+    \item E o que acontece se deformarmos esses fios,  sem cortá-los e sem permitir que atravessem uns aos outros? 
+\end{itemize}
+
+
+Essas perguntas nos levam naturalmente à topologia, área da Matemática na qual estamos interessados em propriedades que permanecem inalteradas por deformações contínuas. Nesse contexto, dois desenhos que parecem bastante diferentes podem representar a mesma trança.
+
+Mas há uma surpresa adicional. Tranças podem ser combinadas umas com as outras, e essa operação possui uma estrutura algébrica muito rica. Podemos, assim, passar de objetos geométricos formados por fios a elementos de um grupo. E podemos ir ainda mais longe, pois certas tranças podem ser representadas por matrizes. É esse último passo que orientará o percurso deste texto:
+\begin{quote}
+\emph{Como podemos passar de uma trança a uma matriz, e o que podemos aprender com essa tradução?}
+\end{quote}
+
+Essa pergunta ilustra uma das características mais marcantes da teoria de tranças, o seu alcance: ela nasce de questões de topologia algébrica e de teoria de grupos, mas rapidamente estabelece conexões com muitas outras áreas da Matemática e com diferentes temas dentro dessas próprias áreas. 
+
+Concentraremos nossa atenção nas tranças com apenas três fios. Apesar da aparente simplicidade, esse já é um caso suficientemente rico para revelar conexões surpreendentes. A partir de uma trança particular, encontraremos uma matriz com entradas inteiras e, seguindo as propriedades dessa matriz, veremos surgir os números de Fibonacci, a razão áurea, transformações de Möbius e fenômenos ligados a sistemas dinâmicos. Ao final, voltaremos aos fios e encontraremos um conhecido objeto da teoria dos nós: os anéis de Borromeo. Sem abandonar essa linha de raciocínio, abriremos ainda duas pequenas janelas para outras conexões inesperadas da teoria de tranças: os sólidos platônicos e os grupos cristalográficos. 
+
+Nosso objetivo não é desenvolver em detalhes toda a teoria de tranças, mas mostrar, por meio de um exemplo concreto, como um mesmo objeto matemático pode ser observado a partir de diferentes pontos de vista. Geometria, topologia, álgebra e dinâmica aparecerão, assim, não como assuntos isolados, mas como diferentes linguagens para descrever uma mesma história.
+
+
+\section{Quando tranças se tornam álgebra}
+
+Comecemos tornando um pouco mais precisa a ideia de uma trança. Imaginemos duas fileiras horizontais, cada uma delas formada por $n$ pontos. Ligamos os pontos da fileira superior aos da fileira inferior por $n$ fios que não se intersectam no espaço tridimensional. Quando desenhamos essa configuração no plano, porém, as imagens dos fios podem se cruzar; em cada cruzamento, indicamos qual fio passa por cima do outro. 
+
+
+\begin{wrapfigure}[9]{l}{3.5cm}
+\centering
+\begin{tikzpicture}[scale=0.75]
+    \pic[ braid/.cd, number of strands=3, width=0.9cm, height=0.65cm, gap=0.12, every strand/.style={line width=1.1pt}, strand 1/.style={blue}, strand 2/.style={red}, strand 3/.style={green!60!black}] {braid={s_1 s_2^{-1} s_1}}; 
+\end{tikzpicture}
+\caption{Uma trança.}
+\label{fig:tranca-geometrica}
+\end{wrapfigure}
+
+Além disso, exigimos que os fios avancem continuamente de cima para baixo: cada nível horizontal intermediário encontra cada fio exatamente uma vez. A Figura~\ref{fig:tranca-geometrica} mostra um exemplo de uma trança com três fios. 
+
+
+Naturalmente, não queremos distinguir duas tranças apenas porque seus fios foram desenhados com curvas ligeiramente diferentes. Permitimos mover e deformar continuamente os fios, mantendo seus extremos fixos, desde que, durante o movimento, nenhum fio atravesse outro. Quando uma trança pode ser transformada em outra dessa maneira, dizemos que as duas são \emph{isotópicas}.
+
+Assim, na teoria matemática das tranças, o objeto que realmente nos interessa não é um desenho específico, mas toda a coleção de desenhos que podem ser deformados uns nos outros dessa maneira. 
+
+Há uma operação muito natural entre tranças. Podemos colocar uma trança abaixo de outra e juntar os extremos correspondentes. O resultado, como ilustrado na Figura~\ref{fig:concatenacao}, é novamente uma trança.
+
+\begin{figure}[htb!]
+\centering
+\begin{tikzpicture}[scale=0.72]
+
+\begin{scope}[yshift=1.9cm]
+\pic[braid/.cd,number of strands=3,width=0.7cm,height=0.55cm, gap=0.12, every strand/.style={line width=1pt},strand 1/.style={blue},strand 3/.style={red},
+strand 2/.style={green!60!black}] {braid={s_1}};
+\node at (-0.7,0.8) {$\alpha$};
+\end{scope}
+
+\begin{scope}
+\pic[braid/.cd,number of strands=3,width=0.7cm,height=0.55cm, gap=0.12, every strand/.style={line width=1pt},strand 1/.style={blue},strand 2/.style={red},
+strand 3/.style={green!60!black}] {braid={s_2^{-1}}};
+\node at (-0.7,0.8) {$\gamma$};
+\end{scope}
+
+\node at (3.0,1.7) {$\Longrightarrow$};
+
+\begin{scope}[xshift=4.1cm,yshift=0.6cm]
+\pic[braid/.cd,number of strands=3,width=0.7cm,height=0.55cm, gap=0.12, every strand/.style={line width=1pt},strand 1/.style={blue},strand 2/.style={red},
+strand 3/.style={green!60!black}] {braid={s_2^{-1} s_1 }}; 
+\node at (0.9,-0.5) {$\alpha\gamma$};
+\end{scope}
+\end{tikzpicture}
+\caption{A concatenação de duas tranças: colocamos $\alpha$ acima de $\gamma$ e obtemos a trança $\alpha\gamma$.}
+\label{fig:concatenacao}
+\end{figure}
+
+Essa operação é chamada de \emph{concatenação}. Ela é associativa.  Existe uma trança sem cruzamentos, formada apenas por fios verticais, e ela funciona como elemento neutro para a concatenação. Além disso, podemos ``desfazer'' uma trança percorrendo sua sequência de cruzamentos na ordem inversa e trocando cada cruzamento pelo seu inverso, obtendo assim uma trança inversa. 
+
+Essas propriedades fazem com que as classes de tranças com $n$ fios formem um grupo, denotado por $B_n$ e chamado de \emph{grupo de tranças de Artin}.
+
+A formulação sistemática dessa teoria remonta ao matemático Emil Artin. Em seu artigo \emph{Theorie der Zöpfe} \cite{Artin1925}, publicado em 1925, Artin iniciou o estudo algébrico das tranças; anos mais tarde, em 1947, voltou ao assunto em seu trabalho \emph{Theory of Braids} \cite{Artin1947}. Desde então, os grupos de tranças passaram a ocupar uma posição importante em diferentes áreas da Matemática. Para uma introdução mais ampla à teoria de tranças, veja, por exemplo, \cite{KasselTuraev2008,MurasugiKurpita1999}. 
+
+Para entender por que três fios já produzem uma situação interessante, podemos começar com apenas dois. Nesse caso, basta um único cruzamento elementar. Denotando-o por $\sigma_1$, vemos que todas as tranças com dois fios são da forma $\sigma_1^k$, para $k\in\mathbb{Z}$. Em particular, $B_2\cong\mathbb{Z}$.  
+
+Com três fios surge algo novo. Agora existem dois cruzamentos elementares, como ilustrado na Figura~\ref{fig:geradores-b3}. O primeiro, que denotaremos por $\sigma_1$, cruza os dois primeiros fios; o segundo, $\sigma_2$, cruza os dois últimos.
+
+\begin{figure}[htb!]
+\centering
+\begin{tikzpicture}[scale=0.75]
+\begin{scope}
+\pic[ braid/.cd, number of strands=3, width=0.9cm, height=0.65cm, gap=0.12,  every strand/.style={line width=1.1pt}, strand 2/.style={blue}, strand 3/.style={red}, strand 1/.style={green!60!black}] {braid={s_1}};
+\node at (1.2,-0.7) {$\sigma_1$};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\pic[ braid/.cd, number of strands=3, width=0.9cm, height=0.65cm, gap=0.12,  every strand/.style={line width=1.1pt}, strand 1/.style={blue}, strand 2/.style={red}, strand 3/.style={green!60!black}] {braid={s_2}};
+\node at (1.2,-0.7) {$\sigma_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Os cruzamentos elementares $\sigma_1$ e $\sigma_2$ de uma trança com três fios.}
+\label{fig:geradores-b3}
+\end{figure}
+
+Podemos concatenar esses cruzamentos em diferentes ordens. A ordem importa: realizar primeiro $\sigma_1$ e depois $\sigma_2$ não produz a mesma trança que realizar primeiro $\sigma_2$ e depois $\sigma_1$, ou seja, $\sigma_1\sigma_2\neq \sigma_2\sigma_1$. É aqui que começa a aparecer uma estrutura algébrica genuinamente não comutativa. 
+
+Existe, entretanto, uma relação fundamental entre esses dois cruzamentos:  $\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2$. A Figura~\ref{fig:relacao-trancas} ilustra geometricamente essa igualdade.
+
+\begin{figure}[htb!]
+\centering
+\begin{tikzpicture}[scale=0.67]
+\begin{scope}
+\pic[ braid/.cd, number of strands=3, width=0.9cm, height=0.65cm, gap=0.12,  every strand/.style={line width=1.1pt}, strand 1/.style={blue}, strand 2/.style={red}, strand 3/.style={green!60!black}] {braid={s_1 s_2 s_1}};
+\end{scope}
+\node at (3.8,1.7) {$=$};
+\begin{scope}[xshift=5cm]
+\pic[ braid/.cd, number of strands=3, width=0.9cm, height=0.65cm, gap=0.12,  every strand/.style={line width=1.1pt}, strand 1/.style={blue}, strand 2/.style={red}, strand 3/.style={green!60!black}] {braid={s_2 s_1 s_2}};
+\end{scope}
+\end{tikzpicture}
+\caption{A relação de tranças $\sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2$.}
+\label{fig:relacao-trancas}
+\end{figure}
+
+Geometricamente, os dois lados dessa igualdade parecem inicialmente representar sequências diferentes de cruzamentos. Mas uma deformação contínua dos fios transforma uma configuração na outra. Essa igualdade é conhecida como a \emph{relação de tranças}.
+
+Um resultado clássico de Artin mostra que essa única relação contém toda a informação algébrica necessária para descrever o grupo de tranças com três fios:
+\begin{equation}\label{eq:B3}
+B_3= \left\langle \sigma_1,\sigma_2 \;\middle|\; \sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2 \right\rangle.     
+\end{equation}
+
+Essa notação compacta significa duas coisas. Primeiro, qualquer trança com três fios pode ser escrita utilizando $\sigma_1$, $\sigma_2$ e seus inversos. Segundo, todas as igualdades entre essas expressões podem ser obtidas a partir da relação de tranças. 
+
+É essa descrição algébrica, chamada de apresentação de grupo, que nos permitirá dar o próximo passo. 
+
+Suponhamos que encontrássemos duas matrizes invertíveis $S$ e $T$ que satisfizessem a mesma relação,
+$$
+STS=TST.
+$$
+Poderíamos então fazer a substituição
+$$
+\sigma_1\longmapsto S, \qquad \sigma_2\longmapsto T, 
+$$
+e transformar expressões formadas pelos geradores em produtos de matrizes de maneira compatível com a concatenação.
+
+Essa observação fornece a ponte que procurávamos: uma relação entre fios entrelaçados pode ser reproduzida por uma relação entre matrizes. Resta descobrir quais matrizes devemos escolher.
+
+
+\section{Das tranças às matrizes}
+
+À primeira vista, pode parecer pouco provável que um objeto formado por fios entrelaçados possa ser descrito por uma matriz. No entanto, consideremos as duas matrizes
+$$
+S=
+\begin{pmatrix}
+1&1\\
+0&1
+\end{pmatrix},
+\qquad
+T=
+\begin{pmatrix}
+1&0\\
+-1&1
+\end{pmatrix}.
+$$
+
+Ambas têm entradas inteiras e determinante igual a $1$. Portanto, pertencem ao grupo $SL(2,\mathbb{Z})$, formado pelas matrizes $2\times2$ com entradas inteiras e determinante $1$.
+
+Essas duas matrizes possuem uma propriedade essencial. Um cálculo direto mostra que
+$$
+STS=
+\begin{pmatrix}
+0&1\\
+-1&0
+\end{pmatrix}
+= TST. 
+$$
+
+Assim, $S$ e $T$ satisfazem exatamente a mesma relação que os dois cruzamentos elementares de uma trança com três fios:
+$$
+\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2. 
+$$
+Isso significa que podemos fazer a correspondência $\sigma_1\longmapsto S$, $\sigma_2\longmapsto T$ de maneira compatível com as operações que realizamos com tranças. 
+
+Em linguagem algébrica, obtemos um homomorfismo $\rho\colon B_3\longrightarrow SL(2,\mathbb{Z})$. Dizer que $\rho$ é um homomorfismo significa, neste caso, que concatenar duas tranças e depois transformar o resultado em uma matriz produz o mesmo resultado que transformar primeiro cada trança em uma matriz e depois multiplicar essas matrizes. Em símbolos, $\rho(\alpha\gamma) = \rho(\alpha)\rho(\gamma)$.  
+
+Temos, portanto, um pequeno dicionário entre duas linguagens matemáticas: cruzamentos de fios de um lado e matrizes do outro.
+
+Esse dicionário, porém, não é perfeito. A trança $\Delta=\sigma_1\sigma_2\sigma_1$ é conhecida como \textit{elemento de Garside} em $B_3$ e corresponde a uma meia torção. Sua potência $\Delta^2$, ilustrada na Figura~\ref{fig:delta2}, corresponde à torção completa que é obtida girando a base da trança uma volta completa enquanto o topo permanece fixo: os três fios se enrolam juntos, como uma corda torcida. Observemos que, usando a relação de tranças $\sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2$, obtemos a igualdade $\Delta^2=(\sigma_1\sigma_2)^3$. 
+
+\begin{figure}[htb!]
+\centering
+\begin{tikzpicture}[scale=0.75]
+\begin{scope}[yshift=2cm]
+\pic[ braid/.cd, number of strands=3, width=0.9cm, height=0.65cm, gap=0.12,  every strand/.style={line width=1.1pt}, strand 1/.style={green!60!black}, strand 2/.style={red}, strand 3/.style={blue}] {braid={s_1 s_2 s_1}};
+\node at (1.2,-0.7) {$\Delta$};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\pic[ braid/.cd, number of strands=3, width=0.9cm, height=0.65cm, gap=0.12,  every strand/.style={line width=1.1pt}, strand 1/.style={blue}, strand 2/.style={red}, strand 3/.style={green!60!black}] {braid={s_2 s_1 s_2 s_1 s_2 s_1}};
+\node at (1.2,-0.7) {$\Delta^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{As tranças  $\Delta$ e  $\Delta^2$, dadas pela meia torção e pela torção completa, respectivamente.}
+\label{fig:delta2}
+\end{figure}
+
+Essa trança $\Delta^2$ não é trivial, mas comuta com todas as outras, pois a torção pode deslizar ao longo dos fios, para cima ou para baixo, atravessando qualquer outra trança. De fato, ela gera o centro de $B_3$, denotado por $Z(B_3)$. Um cálculo direto mostra que 
+$$
+\rho(\sigma_1\sigma_2)=ST=
+\begin{pmatrix}
+0&1\\
+-1&1
+\end{pmatrix},
+$$
+e, portanto,
+$$
+\rho(\Delta^2)=(ST)^3=
+\begin{pmatrix}
+-1&0\\
+0&-1
+\end{pmatrix}=-I.
+$$
+
+
+Assim, uma torção completa corresponde à matriz $-I$, e duas torções completas, $\Delta^4$, correspondem à matriz identidade, embora certamente não formem a trança trivial. A tradução para matrizes perde, portanto, alguma informação. Mais adiante veremos exatamente qual é essa perda e como ela pode ser descrita de forma bastante simples. 
+
+
+
+As matrizes $S$ e $T$ não foram escolhidas ao acaso. Elas estão relacionadas a uma das representações lineares mais clássicas dos grupos de tranças, introduzida por Werner Burau na década de 1930 \cite{Burau1935}. A chamada \emph{representação de Burau} associa matrizes (que dependem de um parâmetro $t$) aos geradores de $B_n$. No caso de três fios, consideramos a representação de Burau reduzida que fornece matrizes $2\times 2$; ao escolhermos $t=-1$, obtemos precisamente as matrizes $S$ e $T$ acima. 
+
+Uma representação matricial nos permite estudar um objeto algébrico de origem geométrica por meio das ferramentas da álgebra linear. Mas o que uma matriz tão pequena pode nos revelar sobre uma trança?  
+
+Para explorar essa pergunta, consideremos a trança $\beta = \sigma_1\sigma_2^{-1}$, representada na Figura~\ref{fig:beta}.  
+
+\begin{figure}[htb!]
+\centering
+\begin{tikzpicture}[scale=0.75]
+\pic[ braid/.cd, number of strands=3, width=0.9cm, height=0.65cm, gap=0.12,  every strand/.style={line width=1.1pt}, strand 1/.style={blue}, strand 2/.style={red}, strand 3/.style={green!60!black}] {braid={s_2^{-1} s_1}};
+\end{tikzpicture}
+\caption{A trança $\beta=\sigma_1\sigma_2^{-1}$.}
+\label{fig:beta}
+\end{figure}
+
+Como $T^{-1} = 
+\begin{pmatrix}
+1&0\\
+1&1
+\end{pmatrix},
+$ 
+temos
+$$
+\rho(\beta) = ST^{-1} =
+\begin{pmatrix}
+1&1\\
+0&1
+\end{pmatrix}
+\begin{pmatrix}
+1&0\\
+1&1
+\end{pmatrix}
+=
+\begin{pmatrix}
+2&1\\
+1&1
+\end{pmatrix}.
+$$
+
+Denotemos essa última matriz por 
+$$
+A = 
+\begin{pmatrix}
+2&1\\
+1&1
+\end{pmatrix}.
+$$
+
+À primeira vista, talvez não haja nada de especialmente surpreendente nessa matriz. Mas basta começar a calcular suas potências para que uma sequência muito conhecida apareça. 
+
+\section{Fibonacci onde menos se espera}
+
+Recordemos a sequência de Fibonacci:
+$$
+0,\;1,\;1,\;2,\;3,\;5,\;8,\;13,\;21,\ldots
+$$ 
+Cada termo, a partir do terceiro, é obtido somando os dois anteriores. Se denotarmos seus termos por $F_0,F_1,F_2,\ldots$, temos $F_0=0$, $F_1=1$ e 
+$$
+F_{m+1}=F_m+F_{m-1}
+$$
+para $m\geq 1$.
+
+Há uma maneira particularmente simples de registrar essa recorrência usando matrizes. Para isso, consideremos 
+$
+Q=
+\begin{pmatrix}
+1&1\\
+1&0
+\end{pmatrix}.
+$
+
+De fato,
+$$
+Q
+\begin{pmatrix}
+F_{m+1}\\
+F_m
+\end{pmatrix}
+=
+\begin{pmatrix}
+F_{m+1}+F_m\\
+F_{m+1}
+\end{pmatrix}
+=
+\begin{pmatrix}
+F_{m+2}\\
+F_{m+1}
+\end{pmatrix}.
+$$
+
+Assim, multiplicar por $Q$ faz a sequência avançar um passo. Repetindo esse processo, obtemos a conhecida identidade
+$$
+Q^m=
+\begin{pmatrix}
+F_{m+1}&F_m\\
+F_m&F_{m-1}
+\end{pmatrix},
+\qquad m\geq1.
+$$
+
+Essa fórmula também pode ser verificada diretamente por indução, usando apenas a relação $F_{m+1}=F_m+F_{m-1}$.
+
+O que isso tem a ver com a trança $\beta=\sigma_1\sigma_2^{-1}$ que acabamos de considerar? A resposta aparece em uma conta muito simples: 
+$$
+Q^2=
+\begin{pmatrix}
+1&1\\
+1&0
+\end{pmatrix}^2
+=
+\begin{pmatrix}
+2&1\\
+1&1
+\end{pmatrix}
+=A.
+$$
+
+Portanto, $A=Q^2$. Consequentemente, para todo $k\geq1$, 
+$$
+\rho(\beta^k) = \rho(\beta)^k = A^k = Q^{2k}, 
+$$
+e a fórmula acima para as potências de $Q$ fornece
+$$
+\rho(\beta^k) = 
+\begin{pmatrix}
+F_{2k+1}&F_{2k}\\
+F_{2k}&F_{2k-1}
+\end{pmatrix}.
+$$
+
+Os números de Fibonacci surgem, portanto, diretamente nas matrizes associadas às potências de uma trança com três fios. Por exemplo, 
+$\rho(\beta^2)  = 
+\begin{pmatrix}
+5&3\\
+3&2
+\end{pmatrix}
+$ 
+e
+$ 
+\rho(\beta^3) = 
+\begin{pmatrix}
+13&8\\
+8&5
+\end{pmatrix}.
+$
+
+Não se trata apenas de uma curiosidade numérica. A mesma matriz que produz os números de Fibonacci também contém outra constante famosa da Matemática. 
+
+A \emph{razão áurea} é o número
+$$
+\varphi=\frac{1+\sqrt{5}}{2}.
+$$
+Ela satisfaz $\varphi^2=\varphi+1$. 
+
+Por outro lado, os autovalores da matriz 
+$A=
+\begin{pmatrix}
+2&1\\
+1&1
+\end{pmatrix}
+$ 
+são as raízes da equação $\lambda^2-3\lambda+1=0$, isto é, $\lambda_{\pm} = \frac{3\pm\sqrt{5}}{2}$. Como
+$$
+\frac{3+\sqrt{5}}{2}=\varphi^2 \qquad\text{e}\qquad \frac{3-\sqrt{5}}{2}=\varphi^{-2}, 
+$$
+os dois autovalores de $A$ são $\varphi^2$ e $\varphi^{-2}$. 
+
+Assim, os números de Fibonacci e a razão áurea não aparecem aqui como duas coincidências independentes: os dois fenômenos estão codificados na mesma matriz que obtivemos a partir da trança $\beta$. 
+
+E essa matriz ainda guarda mais informação. Podemos interpretá-la não apenas como uma tabela de números, mas como uma transformação geométrica. Essa nova interpretação nos levará às transformações de Möbius e à dinâmica. 
+
+
+\section{Uma matriz em movimento}
+
+Até agora utilizamos a matriz 
+$A = 
+\begin{pmatrix}
+2&1\\
+1&1
+\end{pmatrix}
+$ 
+principalmente para fazer cálculos. Mas uma matriz também pode ser vista como uma transformação geométrica. Nesse novo ponto de vista, os números que acabamos de encontrar passam a descrever movimento. 
+
+Comecemos pelo plano. A matriz $A$ determina a transformação linear
+$$
+\begin{pmatrix}
+x\\
+y
+\end{pmatrix}
+\longmapsto
+\begin{pmatrix}
+2x+y\\
+x+y
+\end{pmatrix}.
+$$
+Como $A$ tem entradas inteiras e $\det(A)=1$, ela preserva a rede $\mathbb{Z}^2$ e induz um automorfismo do toro $\mathbb{T}^2 = \faktor{\mathbb{R}^2}{\mathbb{Z}^2}$. 
+
+Uma maneira de visualizar esse espaço topológico é começar com um quadrado e identificar seus lados opostos. Primeiro colamos os lados verticais, obtendo um cilindro; depois identificamos as duas extremidades do cilindro, formando um toro, como ilustrado na Figura~\ref{fig:toro}. 
+
+\begin{figure}[htb!]
+\centering
+\begin{tikzpicture}[scale=0.62]
+
+% Quadrado
+\begin{scope}
+\draw[thick] (0,0) rectangle (2,2);
+\draw[->,thick] (0.45,0) -- (1.55,0);
+\draw[->,thick] (0.45,2) -- (1.55,2);
+\draw[->,thick] (0,0.45) -- (0,1.55);
+\draw[->,thick] (2,0.45) -- (2,1.55);
+\node at (1,-0.45) {quadrado};
+\end{scope}
+
+\node at (2.8,1) {$\longrightarrow$};
+
+% Cilindro
+\begin{scope}[xshift=3.7cm]
+\draw[thick] (0,0.25) -- (0,1.75);
+\draw[thick] (2,0.25) -- (2,1.75);
+\draw[thick] (0,0.25) arc[start angle=180,end angle=360,x radius=1,y radius=0.25];
+\draw[thick] (0,1.75) arc[start angle=180,end angle=360,x radius=1,y radius=0.25];
+\draw[dashed] (0,0.25) arc[start angle=180,end angle=0,x radius=1,y radius=0.25];
+\draw[thick] (0,1.75) arc[start angle=180,end angle=0,x radius=1,y radius=0.25];
+\node at (1,-0.45) {cilindro};
+\end{scope}
+
+\node at (6.5,1) {$\longrightarrow$};
+
+% Toro 
+\begin{scope}[xshift=7.3cm]
+\draw[thick] (1,1) ellipse (1.2 and 0.7);
+\draw[thick] (1,1) ellipse (0.45 and 0.22);
+\draw[thick] (0.02,1.13) .. controls (0.3,1.75) and (1.7,1.75) .. (1.98,1.13);
+\draw[thick] (0.02,0.87) .. controls (0.3,0.25) and (1.7,0.25) .. (1.98,0.87);
+\node at (1,-0.45) {toro};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Identificando os lados opostos de um quadrado, obtemos um toro $\mathbb{T}^2$.}
+\label{fig:toro}
+\end{figure}
+
+A transformação induzida por $A$ no toro é um exemplo clássico de um \emph{automorfismo hiperbólico}. A razão para o termo ``hiperbólico'' pode ser vista nos autovalores que já calculamos:
+$$
+\varphi^2>1 \qquad\text{e}\qquad 0<\varphi^{-2}<1. 
+$$
+Em uma direção, a transformação provoca expansão; em outra, provoca contração. 
+
+Esse exemplo é célebre em sistemas dinâmicos: trata-se exatamente da \emph{aplicação do gato de Arnold}, assim chamada porque V.~I.~Arnold a ilustrou desenhando um gato no quadrado e acompanhando o que acontece com ele sob iterações \cite{ArnoldAvez1968}, como na Figura~\ref{fig:gato}.
+
+\newcommand{\gatoforma}{%
+  \fill (0.5,0.4) circle (0.24);
+  \fill (0.29,0.52) -- (0.27,0.84) -- (0.47,0.63) -- cycle;
+  \fill (0.53,0.63) -- (0.73,0.84) -- (0.71,0.52) -- cycle;
+  \fill[white] (0.41,0.45) circle (0.035);
+  \fill[white] (0.59,0.45) circle (0.035);
+}
+\begin{figure}[htb!]
+\centering
+\begin{tikzpicture}[scale=1.65]
+\begin{scope}
+  \draw[thick] (0,0) rectangle (1,1);
+  \gatoforma
+  \node[below] at (0.5,0) {\small gato};
+\end{scope}
+\node at (1.35,0.5) {$\overset{A}{\longmapsto}$};
+\begin{scope}[xshift=1.7cm]
+  \begin{scope}
+    \clip (0,0) rectangle (1,1);
+    \foreach \i in {0,1,2} \foreach \j in {0,1} {
+      \begin{scope}[shift={(-\i,-\j)},cm={2,1,1,1,(0,0)}]
+        \gatoforma
+      \end{scope}}
+  \end{scope}
+  \draw[thick] (0,0) rectangle (1,1);
+  \node[below] at (0.5,0) {\small $A$};
+\end{scope}
+\node at (3.05,0.5) {$\overset{A}{\longmapsto}$};
+\begin{scope}[xshift=3.4cm]
+  \begin{scope}
+    \clip (0,0) rectangle (1,1);
+    \foreach \i in {0,...,7} \foreach \j in {0,...,4} {
+      \begin{scope}[shift={(-\i,-\j)},cm={5,3,3,2,(0,0)}]
+        \gatoforma
+      \end{scope}}
+  \end{scope}
+  \draw[thick] (0,0) rectangle (1,1);
+  \node[below] at (0.5,0) {\small $A^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{O gato de Arnold: um desenho no toro (o quadrado com lados opostos identificados) e suas imagens por $A$ e por $A^2$. A área se conserva, mas o gato é esticado e redistribuído em faixas finas.}
+\label{fig:gato}
+\end{figure}
+
+
+Apesar de ser definida por uma simples matriz $2\times2$, essa aplicação é um dos modelos mais conhecidos de dinâmica hiperbólica. A cada aplicação, o toro é esticado por um fator $\varphi^2\approx 2{,}618$ em uma direção e comprimido pelo fator $\varphi^{-2}\approx 0{,}382$ na direção perpendicular. Como $\varphi^2\cdot\varphi^{-2}=1$, o que corresponde a $\det(A)=1$, as áreas são preservadas: a área ocupada pelo gato não diminui nem aumenta, mas em poucas iterações ele fica irreconhecível, espalhado em faixas finas por todo o toro. 
+
+Mas o toro não é o único espaço no qual nossa matriz pode atuar. Há outra interpretação, agora envolvendo números complexos.
+
+Consideremos o semiplano superior
+$$
+\mathbb{H} = \{z\in\mathbb{C}\mid \operatorname{Im}(z)>0\}. 
+$$
+A uma matriz 
+$ 
+\begin{pmatrix}
+a&b\\
+c&d
+\end{pmatrix}
+\in SL(2,\mathbb{R})
+$ podemos associar a transformação 
+$$
+z\longmapsto\frac{az+b}{cz+d}.
+$$
+
+Essas aplicações são chamadas de \emph{transformações de Möbius} que preservam $\mathbb{H}$. No caso da matriz $A$, obtemos
+$$
+f(z)=\frac{2z+1}{z+1}.
+$$
+Assim, a mesma matriz que apareceu a partir da trança $\beta = \sigma_1\sigma_2^{-1}$ agora determina uma transformação do semiplano superior. 
+
+Essa transformação se estende à fronteira real de $\mathbb H$. Há então uma pergunta natural: existem pontos dessa fronteira que permanecem imóveis sob a transformação? Para encontrá-los, basta resolver
+$$
+z=\frac{2z+1}{z+1}.
+$$
+Multiplicando por $z+1$ em ambos os lados, obtemos $z^2-z-1=0$. Portanto, os dois pontos fixos na fronteira são
+$$
+z_{\pm} = \frac{1\pm\sqrt{5}}{2}. 
+$$
+Um deles é precisamente $z_+=\varphi$, enquanto o outro pode ser escrito como $z_-=-\varphi^{-1}$. Os dois pontos fixos aparecem na Figura~\ref{fig:mobius}.
+
+A razão áurea reaparece, portanto, de uma maneira diferente: antes ela surgiu nos autovalores da matriz $A$; agora aparece como um ponto fixo da transformação de Möbius determinada pela mesma matriz.
+
+Essa mesma transformação também reencontra os números de Fibonacci. Se $z=\faktor{F_{m+1}}{F_m}$ é o quociente de dois números de Fibonacci consecutivos, então, usando duas vezes a relação de recorrência, obtemos
+$$
+f\left(\frac{F_{m+1}}{F_m}\right)=\frac{2F_{m+1}+F_m}{F_{m+1}+F_m}=\frac{F_{m+1}+F_{m+2}}{F_{m+2}}=\frac{F_{m+3}}{F_{m+2}}.
+$$
+Iterando $f$ a partir de $z=1$, encontramos
+$$
+1\;\longmapsto\;\frac{3}{2}\;\longmapsto\;\frac{8}{5}\;\longmapsto\;\frac{21}{13}\;\longmapsto\;\frac{55}{34}\;\longmapsto\;\cdots,
+$$
+uma sequência que se aproxima rapidamente de $\varphi=1{,}6180\ldots$ Isso reflete o fato de que $\varphi$ é um ponto fixo \emph{atrator}, enquanto $-\varphi^{-1}$ é \emph{repulsor}: a derivada de $f$ é $\faktor{1}{(z+1)^2}$, que vale $\varphi^{-4}<1$ em $\varphi$ e $\varphi^{4}>1$ em $-\varphi^{-1}$. O mesmo acontece no interior do semiplano: sob iterações de $f$, todo ponto de $\mathbb H$ é arrastado em direção a $\varphi$. Iterar a transformação associada à trança $\beta$ a partir de $z=1$ é, assim, uma maneira de calcular a razão áurea por aproximações sucessivas, e cada aproximação é um quociente de números de Fibonacci. Os três fenômenos que encontramos até aqui, Fibonacci, razão áurea e dinâmica, aparecem reunidos em uma única conta.
+
+\begin{figure}[htb!]
+\centering
+\begin{tikzpicture}[scale=0.95]
+
+\draw[->,thick] (-2.2,0) -- (3.1,0) node[right] {$\mathbb{R}$};
+
+\fill (-0.62,0) circle (1.2pt);
+\fill (1.62,0) circle (1.2pt);
+
+\node[below] at (-0.62,0) {$-\varphi^{-1}$};
+\node[below] at (1.62,-0.15) {$\varphi$};
+
+\draw[thick] (1.62,0) arc[start angle=0,end angle=180,x radius=1.12,y radius=1.12];
+
+\node at (0.5,1.55) {$\mathbb{H}$};
+
+\begin{scope}[blue]
+\fill (0,1) circle (1.4pt) node[above left] {\small $i$};
+\fill (1.5,0.5) circle (1.4pt) node[above right] {\small $f(i)$};
+\fill (1.615,0.077) circle (1.1pt);
+\draw[->,thick,shorten >=3pt,shorten <=3pt] (0,1) arc[start angle=116.57,end angle=26.57,radius=1.118];
+\draw[->,thick,shorten >=2pt,shorten <=3pt] (1.5,0.5) arc[start angle=26.57,end angle=3.95,radius=1.118];
+\end{scope}
+
+\end{tikzpicture}
+\caption{No semiplano superior $\mathbb{H}$, a transformação de Möbius associada à matriz $A$ possui dois pontos fixos na reta real: $-\varphi^{-1}$ e $\varphi$. O ponto $i=\sqrt{-1}$ está sobre a geodésica que os liga, e seus iterados $f(i)$, $f^2(i),\ldots$ deslizam ao longo dela em direção a $\varphi$.}
+\label{fig:mobius}
+\end{figure}
+
+Essa transformação de Möbius é chamada de \emph{hiperbólica}: possui dois pontos fixos distintos na fronteira real de $\mathbb H$. Na geometria hiperbólica do semiplano superior, o semicírculo que liga esses dois pontos, ilustrado na Figura~\ref{fig:mobius}, é uma geodésica preservada pela transformação. 
+
+Temos, assim, três manifestações do mesmo fenômeno:
+$$
+\begin{gathered}
+\hspace{-1cm} \text{uma trança}\longrightarrow\text{uma matriz}\\[-1mm]
+\hspace{1cm} \downarrow\\[-1mm]
+\hspace{1cm} \text{uma transformação geométrica}
+\end{gathered}
+$$
+
+No nosso exemplo, a matriz associada à trança $\beta$ produz simultaneamente números de Fibonacci, a razão áurea e uma dinâmica hiperbólica. Essa conexão não é acidental: ela reflete uma relação profunda entre grupos de tranças, transformações de superfícies e sistemas dinâmicos.
+
+Por trás dessa conexão está, no caso de três fios, uma identificação que já podemos entender. Vimos que a torção completa $\Delta^2$ corresponde à matriz $-I$. Como uma matriz e sua oposta definem a mesma transformação de Möbius (basta multiplicar numerador e denominador por $-1$), convém identificar cada matriz com a sua oposta; o grupo assim obtido é denotado por $PSL(2,\mathbb Z)$. Do lado das tranças, isso corresponde a desconsiderar as torções completas, e chegamos à identificação 
+$$
+\frac{B_3}{Z(B_3)} \cong PSL(2,\mathbb{Z}).
+$$
+
+Essa descrição também permite determinar exatamente quanta informação foi perdida na passagem para matrizes. Se uma trança $\alpha$ satisfaz $\rho(\alpha)=I$, então sua imagem em $PSL(2,\mathbb Z)$ é trivial; portanto, $\alpha$ pertence ao centro de $B_3$ e é da forma $\Delta^{2k}$. Como $\rho(\Delta^2)=-I$, temos $\rho(\Delta^{2k})=(-I)^k=I$ precisamente quando $k$ é par. Logo, 
+$$
+\ker(\rho)=\langle\Delta^4\rangle.
+$$
+Em outras palavras, duas tranças com três fios possuem a mesma matriz exatamente quando diferem por uma potência de $\Delta^4$.
+
+Mas essa relação entre tranças e matrizes vai além de controlar a informação perdida: ela também permite traduzir a dinâmica das matrizes em dinâmica de tranças. Uma trança com três fios pode ser vista como um movimento de três pontos em um disco: lendo a trança de cima para baixo, cada nível horizontal registra a posição dos três pontos em um instante. 
+
+Imaginemos agora que o disco esteja preenchido por um fluido viscoso, ou por uma massa de caramelo, e que os três pontos são hastes que se movem dentro dele. A trança 
+$$
+\beta=\sigma_1\sigma_2^{-1}
+$$ 
+descreve um protocolo muito simples: as duas primeiras hastes trocam de posição girando em um sentido e, em seguida, as duas últimas trocam de posição girando no sentido oposto. 
+
+Repetido periodicamente, esse movimento impõe um esticamento topológico exponencial: a topologia da trança força curvas essenciais que contornam as hastes a crescer exponencialmente, com uma taxa mínima determinada pelo fator $\varphi^2$, o maior autovalor da matriz $A$. Protocolos desse tipo aparecem em estudos de mecânica dos fluidos sobre misturadores \cite{BoylandArefStremler2000} e até na análise de máquinas de puxar caramelo \cite{Thiffeault2018}. 
+
+Na linguagem da classificação de Nielsen--Thurston das transformações de superfícies, tranças com esse comportamento de mistura são chamadas de \emph{pseudo-Anosov}, e o fator de esticamento é a sua \emph{dilatação}. Para três fios, o critério é simples: basta olhar para a matriz. Uma trança fora do centro é pseudo-Anosov exatamente quando o traço da matriz associada tem valor absoluto maior que $2$, como ocorre com $\operatorname{tr}(A)~=~3$. Nesse caso, a dilatação é o maior dos valores absolutos dos autovalores da matriz.
+
+Assim, uma trança com apenas três fios já nos conduz de um problema visual de entrelaçamento a questões profundas de geometria e dinâmica, e o número $\varphi^2$ ganha uma interpretação dinâmica: ele é o fator de esticamento topológico associado à trança $\beta$.
+
+\section{Tranças, sólidos platônicos e cristais} 
+
+Até aqui seguimos principalmente uma trança particular e as informações que uma representação matricial pode revelar sobre ela. Mas a versatilidade da teoria de tranças vai muito além desse exemplo. Traduzir tranças em matrizes é uma maneira de simplificá-las; há outra, igualmente clássica: impor novas relações ao grupo e observar o que sobra. 
+
+Antes de voltarmos aos fios para fechar nosso percurso, vamos abrir duas pequenas janelas nas quais faremos exatamente isso. No caso de três fios, basta acrescentar uma única relação à apresentação de $B_3$ dada em \eqref{eq:B3}, e em cada caso o grupo resultante revela uma geometria inesperada. 
+
+Uma primeira surpresa aparece em um resultado de H.~S.~M.~Coxeter, de 1959. A partir do grupo de tranças $B_n$, podemos construir novos grupos impondo uma relação adicional da forma $\sigma_1^p=1$. Denotemos o grupo assim obtido por $B_n(p)$. Surge então uma pergunta puramente algébrica: para quais valores de $n$ e $p$ esse grupo é finito? 
+
+A resposta de Coxeter estabelece uma ligação inesperada com a geometria clássica. Um sólido platônico pode ser descrito por um par $(n,p)$, em que cada face possui $n$ lados e exatamente $p$ faces se encontram em cada vértice. Coxeter mostrou que, para $n,p\geq3$, o grupo $B_n(p)$ é finito precisamente quando $(n,p)$ é o tipo de um dos cinco sólidos platônicos \cite{Coxeter1959}. 
+
+A restrição $p\geq 3$ tem uma razão simples: com $p=2$ obtemos o grupo $S_n$ das permutações, que é finito para todo $n$. De forma similar, a restrição $n\geq 3$ também tem um motivo simples, pois $B_2(p)$ é sempre finito e isomorfo ao grupo cíclico $\mathbb{Z}_p$, de ordem $p$. 
+
+No caso de três fios, que acompanhamos ao longo deste texto, surgem exatamente os tipos
+$$
+(3,3),\qquad (3,4),\qquad (3,5),
+$$
+correspondentes, respectivamente, ao tetraedro, ao octaedro e ao icosaedro, como ilustrado na Figura~\ref{fig:platonicos}. Os outros dois sólidos platônicos, o cubo e o dodecaedro, correspondem aos tipos $(4,3)$ e $(5,3)$. Assim, uma pergunta sobre relações entre cruzamentos de tranças acaba nos conduzindo aos cinco poliedros regulares da geometria clássica. 
+
+\begin{figure}[htb!]
+\centering
+{\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}ccc@{}}
+\includegraphics[width=0.27\columnwidth]{tetraedro_colorido_maior.png} &
+\includegraphics[width=0.27\columnwidth]{octaedro_colorido_maior.png} &
+\includegraphics[width=0.27\columnwidth]{icosaedro_colorido_maior.png}\\[-1mm]
+{\scriptsize tetraedro} &
+{\scriptsize octaedro} &
+{\scriptsize icosaedro}
+\\[-1mm]
+{\scriptsize $(3,3)$} &
+{\scriptsize $(3,4)$} &
+{\scriptsize $(3,5)$}
+\end{tabular}}
+\caption{Os três sólidos platônicos que aparecem no teorema de Coxeter
+quando consideramos grupos de tranças com três fios.}
+\label{fig:platonicos}
+\end{figure}
+
+Coxeter foi ainda mais preciso: calculou a ordem desses grupos, e a fórmula envolve o próprio poliedro. Se $f$ é o número de faces do sólido de tipo $(n,p)$, então
+$$
+|B_n(p)|=\left(\frac{f}{2}\right)^{n-1} n!\,.
+$$
+Para três fios, o tetraedro ($4$ faces), o octaedro ($8$) e o icosaedro ($20$) fornecem grupos de ordens $2^2\cdot 3!=24$, $4^2\cdot 3!=96$ e $10^2\cdot 3!=600$, respectivamente. O cubo e o dodecaedro, que correspondem a quatro e cinco fios, fornecem grupos de ordens $648$ e $155\,520$, respectivamente.
+
+Há ainda uma segunda conexão, desta vez com objetos cuja origem está ligada ao estudo das simetrias periódicas do espaço: os \emph{grupos cristalográficos}. Esses grupos fornecem uma linguagem matemática para descrever padrões que se repetem no espaço, como aqueles que aparecem nos modelos geométricos de cristais. 
+
+A palavra ``cristalográfico'', aliás, não é apenas um termo abstrato. No final do século XIX, Evgraf Fedorov e Arthur Schönflies classificaram, de forma independente, os $230$ possíveis grupos espaciais em dimensão $3$. Décadas mais tarde, com o desenvolvimento da difração de raios X, essa classificação passou a desempenhar um papel central na descrição das simetrias das estruturas cristalinas observadas experimentalmente  \cite{Aroyo2016}. 
+
+Também aqui os grupos de tranças entram em cena. Uma trança é \emph{pura} quando cada fio termina na mesma posição em que começou; as tranças puras com três fios formam um subgrupo de $B_3$, denotado por $P_3$. A trança $\beta$ não é pura, pois permuta ciclicamente os três fios, mas $\beta^3$ é. Podemos tornar comutativa a parte pura considerando o grupo quociente
+$$
+\frac{B_3}{[P_3,P_3]},
+$$
+onde $[P_3,P_3]$ denota o subgrupo comutador de $P_3$. Com três fios, esse quociente tem uma descrição particularmente simples: ele é obtido de $B_3$ acrescentando uma única relação à apresentação \eqref{eq:B3},
+$$
+\frac{B_3}{[P_3,P_3]}=\left\langle \sigma_1,\sigma_2 \;\middle|\; \sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2,\;\; (\sigma_1\sigma_2^{-1})^3=1 \right\rangle,
+$$
+como no teorema de Coxeter, só que agora a relação imposta é $\beta^3=1$ \cite{Ocampo2013}. Guardemos esse fato; ele será importante no final.
+
+Um resultado de Gonçalves, Guaschi e Ocampo mostra que esse grupo é cristalográfico de dimensão~$3$ \cite{GoncalvesGuaschiOcampo2017}. Concretamente, isso significa que ele age sobre o espaço tridimensional por movimentos rígidos (rotações, reflexões, translações e combinações delas) que preservam um padrão periódico, como o arranjo dos átomos em um cristal. As translações vêm da parte pura, pois 
+$$
+\faktor{P_3}{[P_3,P_3]}\cong\mathbb{Z}^3. 
+$$ 
+Ignorando a parte translacional, as partes lineares dessas simetrias formam o grupo $S_3$, que age em $\mathbb Z^3$ permutando as coordenadas: as permutações cíclicas agem como rotações de $120^\circ$ em torno da diagonal $(1,1,1)$, e as transposições, como reflexões em planos que contêm essa diagonal. É o que os cristalógrafos chamam de \emph{grupo pontual}; neste caso, o grupo $3m$, isomorfo ao grupo de simetrias de um triângulo equilátero.
+
+\begin{figure}[htb!]
+\centering
+\includegraphics[width=0.75\columnwidth]{Proustite.jpg}
+\caption{Cristal de proustita, $\mathrm{Ag_3AsS_3}$, de Chañarcillo, Chile. 
+Fotografia de Maurizio Dini, originalmente publicada no Mindat.org (Photo ID 247288), via Wikimedia Commons, licença CC BY 3.0.} 
+\label{fig:proustita}
+\end{figure}
+
+
+Mais do que isso: no caso de três fios, conforme \cite[Remarks~26(b)]{GoncalvesGuaschiOcampo2017}, o grupo $\faktor{B_3}{[P_3,P_3]}$ pode ser identificado com o grupo espacial de número $161$ nas tabelas internacionais de cristalografia, denotado por $R3c$ \cite{Aroyo2016}. Essa mesma simetria aparece em cristais reais, como a proustita, de fórmula $\mathrm{Ag_3AsS_3}$, ilustrada na Figura~\ref{fig:proustita}, e a pirargirita, de fórmula $\mathrm{Ag_3SbS_3}$ \cite{Harker1936}. Assim, partindo de três fios entrelaçados, chegamos a um grupo que também descreve simetrias presentes em estruturas cristalinas.  
+
+A trança $\beta$ ganha aqui um papel inesperado. No grupo cristalográfico, $\beta$ não é trivial, mas $\beta^3=1$: a trança $\beta$ se torna uma simetria de ordem $3$. Como ela permuta ciclicamente os três fios, sua ação no espaço é uma rotação de $120^\circ$ em torno de um eixo paralelo à diagonal $(1,1,1)$, o tipo de eixo de ordem $3$ que caracteriza cristais trigonais como a proustita.
+
+Portanto, as matrizes aparecem novamente, mas agora com um papel bastante diferente. A mesma trança $\beta$, cuja imagem pela representação de Burau tem ordem infinita e produz Fibonacci, a razão áurea e dinâmica hiperbólica, torna-se aqui uma rotação de ordem $3$, descrita por uma matriz de permutação $3\times3$. São caminhos matemáticos distintos, mas ambos partem dos mesmos grupos de tranças.
+
+Essas duas conexões poderiam ser exploradas muito mais profundamente. Aqui elas servem como pequenas janelas adicionais para ilustrar a versatilidade da teoria de tranças; a segunda, como veremos, voltará a aparecer no fechamento.  
+
+
+
+\section{Fechando o ciclo}
+
+Depois de explorar brevemente essas duas conexões, voltemos ao eixo principal de nosso percurso. Partimos de fios entrelaçados e transformamos uma trança $\beta$ em uma matriz $A$. Essa matriz nos levou aos números de Fibonacci, à razão áurea e a fenômenos de dinâmica hiperbólica. É hora de voltar aos fios. 
+
+Há uma maneira natural de transformar uma trança em um objeto fechado. Ligamos cada extremidade inferior à extremidade superior correspondente, por fora da trança e sem introduzir novos cruzamentos. O objeto obtido é chamado de \emph{fecho} da trança. 
+
+O fecho de uma trança pode produzir um \emph{nó}, quando o resultado possui uma única componente, ou um \emph{enlace}, quando possui duas ou mais componentes.
+
+Essa construção desempenha um papel fundamental na relação entre teoria de tranças e teoria dos nós. De fato, um teorema clássico de James Alexander, publicado em 1923, afirma que todo nó ou enlace pode ser obtido como o fecho de alguma trança \cite{Alexander1923}. 
+
+Voltemos agora à trança que acompanhou boa parte de nosso percurso, $\beta=\sigma_1\sigma_2^{-1}$. Consideremos sua terceira potência,
+$$
+\beta^3=(\sigma_1\sigma_2^{-1})^3.
+$$ 
+
+Do ponto de vista matricial, já sabemos exatamente o que acontece. Como 
+$\rho(\beta) = A = 
+\begin{pmatrix}
+2&1\\
+1&1
+\end{pmatrix},
+$ temos 
+$
+\rho(\beta^3) = A^3 = 
+\begin{pmatrix}
+13&8\\
+8&5
+\end{pmatrix}.
+$ Os números $5$, $8$ e $13$ que aparecem nessa matriz são, mais uma vez, termos consecutivos da sequência de Fibonacci.
+
+Mas agora podemos olhar para $\beta^3$ de outra maneira. Ao fechar essa trança, obtemos um dos enlaces mais conhecidos da Matemática: os \emph{anéis de Borromeo}, como ilustrado na Figura~\ref{fig:borromeo}. 
+
+
+Os anéis de Borromeo são formados por três componentes e possuem uma propriedade particularmente curiosa: as três estão entrelaçadas, mas, se retirarmos qualquer uma delas, as duas restantes podem ser separadas. Em outras palavras, o entrelaçamento é uma propriedade do conjunto das três componentes e não de qualquer par isoladamente.
+
+\begin{figure}[htb!]
+\centering
+\begin{tikzpicture}[scale=0.68]
+
+\begin{scope}
+\pic[braid/.cd,number of strands=3,width=0.75cm,height=0.38cm, gap=0.12, every strand/.style={line width=1.1pt},strand 1/.style={blue},strand 2/.style={red},strand 3/.style={green!60!black}] {braid={s_2^{-1} s_1 s_2^{-1} s_1 s_2^{-1}s_1 }};
+\node at (-1.0,2.5) {$\beta^3=$};
+\end{scope}
+
+\draw[->,thick] (3.0,2.0) -- node[above]{fecho} (5.0,2.0);
+
+\begin{scope}[xshift=7.5cm,yshift=1.7cm,scale=0.7]
+
+\def\circdist{1.0}
+\def\circrad{1.75}
+
+\pgfmathsetmacro{\intrad}{sqrt((\circrad)^2-3*(\circdist)^2/4)-\circdist/2}
+\pgfmathsetmacro{\extrad}{sqrt((\circrad)^2-3*(\circdist)^2/4)+\circdist/2}
+
+\colorlet{ringblue}{blue}
+\colorlet{ringred}{red}
+\colorlet{ringgreen}{green!60!black}
+
+\def\myring#1#2{%
+  \draw[white,line width=4.2pt] (#1:\circdist) circle (\circrad);
+  \draw[#2,line width=1.5pt] (#1:\circdist) circle (\circrad);
+}
+
+\myring{180}{ringblue}
+\myring{60}{ringred}
+\myring{300}{ringgreen}
+
+\foreach \ang/\rad in {60/\intrad,240/\extrad}{
+  \begin{scope}
+  \clip (\ang:\rad) circle (5pt);
+  \myring{300}{ringgreen}
+  \myring{180}{ringblue}
+  \end{scope}
+}
+
+\end{scope}
+
+\end{tikzpicture}
+\caption{O fecho da trança $\beta^3=(\sigma_1\sigma_2^{-1})^3$ é o enlace dos anéis de Borromeo.}
+\label{fig:borromeo}
+\end{figure}
+
+
+Esse tipo de fenômeno é chamado de \emph{brunniano}: o objeto completo é não trivial, mas torna-se trivial quando qualquer uma de suas componentes é removida. É um belo exemplo de como propriedades globais podem surgir mesmo quando todas as interações observadas duas a duas parecem simples, pois cada par de componentes nos anéis de Borromeo, considerado isoladamente, forma um enlace trivial.  
+
+Podemos agora entender melhor o que aconteceu na seção anterior. O grupo cristalográfico $\faktor{B_3}{[P_3,P_3]}$ é obtido de \eqref{eq:B3} impondo a relação adicional $\beta^3=1$: nele, a trança dos anéis de Borromeo se torna trivial. Isso não é acidente. Com três fios, as tranças que se tornam triviais nesse quociente são exatamente as tranças \emph{brunnianas}, aquelas que se desfazem assim que esquecemos qualquer um dos fios \cite{Ocampo2013}. Em outras palavras, depois de registrar também a permutação dos fios, esse quociente conserva, na parte pura, apenas a informação de como os fios se enrolam dois a dois; os anéis de Borromeo, cujo entrelaçamento não aparece em nenhum par, escapam completamente a ele.
+
+A representação de Burau, por outro lado, ainda distingue $\beta^3$ da trança trivial: 
+$$
+\rho(\beta^3)=
+\begin{pmatrix}
+13&8\\
+8&5
+\end{pmatrix}
+$$
+está longe da identidade. Duas maneiras de simplificar a mesma trança enxergam, portanto, coisas diferentes: uma vê uma simetria de ordem $3$; a outra, uma dinâmica cujo crescimento é governado pelos números de Fibonacci.
+
+
+Os anéis de Borromeo aparecem ainda em contextos bastante diferentes. O logotipo da International Mathematical Union (IMU), por exemplo, é baseado nesse enlace, escolhido para simbolizar a interconexão entre diferentes áreas da Matemática  \cite{IMULogo}. 
+
+\begin{figure}[htb!]
+\centering
+\includegraphics[width=0.50\columnwidth]{IMU.png}
+\caption{Logotipo da \emph{International Mathematical Union} (IMU), baseado nos anéis de Borromeo.}
+\label{fig:imu}
+\end{figure}
+
+Há também uma conexão mais profunda, com um dos problemas centrais da topologia algébrica: o cálculo dos grupos de homotopia das esferas. Em particular, os grupos $\pi_n(S^2)$ medem, grosso modo, de quantas maneiras essencialmente distintas uma esfera de dimensão $n$ pode ser enrolada sobre a esfera $S^2$, e seu cálculo, em geral, é um problema profundo; não se conhece uma descrição simples desses grupos.
+
+Existe uma correspondência entre certas tranças brunnianas e esses grupos \cite{BerrickCohenWongWu2006,Ocampo2013}, e os primeiros casos têm uma forma bastante visual. Com dois fios, a trança $\sigma_1^2$, na qual os fios dão uma volta completa um em torno do outro, tem como fecho o enlace de Hopf (formado por dois anéis entrelaçados uma única vez) e corresponde ao gerador de $\pi_2(S^2)\cong\mathbb{Z}$. Com três fios, é a trança $\beta^3=(\sigma_1\sigma_2^{-1})^3$ que corresponde, a menos de sinal, à classe da fibração de Hopf $S^3\longrightarrow S^2$, geradora de $\pi_3(S^2)\cong\mathbb{Z}$. A fibração de Hopf decompõe a esfera tridimensional $S^3$ em círculos, e quaisquer dois desses círculos formam um enlace de Hopf. O enlace de Hopf e os anéis de Borromeo, dois dos enlaces mais simples que existem, ocupam assim os dois primeiros degraus dessa escada homotópica.
+
+Chegamos, então, ao final de nosso percurso. Partimos de uma trança com apenas três fios,
+$$
+\beta=\sigma_1\sigma_2^{-1},
+$$
+e a observamos através de diferentes linguagens: 
+$$
+\begin{gathered}
+\hspace{-3.7cm} \text{trança}\longrightarrow\text{grupo}\longrightarrow\text{matriz}\\[-1mm]
+\hspace{-0.3cm}
+\downarrow\\[-1mm]
+\hspace{1.7cm} \text{Fibonacci e razão áurea}\longrightarrow\text{dinâmica}.
+\end{gathered}
+$$
+Ao longo do caminho, exploramos ainda duas outras direções: certos quocientes dos grupos de tranças nos conduziram aos sólidos platônicos e aos grupos cristalográficos. 
+
+Depois, ao considerar $\beta^3$ e tomar seu fecho, retornamos à topologia e encontramos os anéis de Borromeo: o mesmo objeto que o grupo cristalográfico não consegue ver e que a matriz de Burau registra com números de Fibonacci.
+
+Essa pequena viagem ilustra uma característica recorrente da Matemática: um mesmo objeto pode revelar aspectos muito diferentes quando mudamos a linguagem utilizada para observá-lo. No caso das tranças, desenhos, grupos, matrizes, números e transformações geométricas não constituem histórias independentes. São diferentes faces de uma mesma estrutura.
+
+O percurso acima mostra apenas uma pequena parte da riqueza da teoria de tranças.  Começando com poucos fios, encontramos rapidamente uma rede de conexões surpreendentes.
+
+Os grupos de tranças (e suas generalizações) aparecem hoje em topologia, teoria dos nós, álgebra, geometria, sistemas dinâmicos e em diversas outras áreas da Matemática. O leitor interessado em conhecer mais sobre a teoria de tranças pode consultar, por exemplo, \cite{Birman1974, KasselTuraev2008, MurasugiKurpita1999}. 
+
+
+\subsection*{Agradecimentos}
+
+Agradeço profundamente a Eliane Santos, à equipe do HCA, a Bruno Noronha, Luciano Macedo, Márcio Isabella, Andreia de Oliveira Rocha, Andreia Gracielle Santana, Ednice de Souza Santos e ao SMURB–UFBA (Serviço Médico Universitário Rubens Brasil Soares) pela inestimável ajuda desde julho de 2024. Este trabalho contou com apoio parcial do Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq, Brasil), por meio da Bolsa de Produtividade em Pesquisa (Processo 305422/2022-7). Por fim, agradeço a quem realizou a revisão anônima pela leitura atenta do texto e pelas valiosas sugestões que contribuíram para aprimorar sua apresentação.
+
+
+%\nocite{*}
+%\vfill
+
+\bibliography{panorama}
+
+
+%\pagebreak 
+
+% Mini bios 
+% Seja informal e divertido
+% Prefira fotos com fundo branco
+
+
+\vfill
+
+\begin{wrapfigure}[7]{L}{3.0cm}
+	\centering
+	\includegraphics[width=3.5cm]{Oscar.jpg}
+\end{wrapfigure}\noindent
+Oscar Ocampo é matemático colombo-brasileiro e professor de Matemática da Universidade Federal da Bahia. Trabalha principalmente com topologia algébrica e teoria de grupos, com especial interesse pela teoria de tranças. Em sua pesquisa, dedica atenção particular a situações em que um mesmo objeto matemático revela conexões inesperadas entre diferentes áreas.
+
+
+
+
+\end{document}
+

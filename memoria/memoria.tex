@@ -1,0 +1,264 @@
+\documentclass{hipatia}
+\usepackage{lipsum}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\urlstyle{same}
+%Use \DeclareMathOperator para definir novos
+% operadores para o modo matemático
+\DeclareMathOperator{\sen}{sen}
+
+%Evite numerar teoremas
+%Prefira nomeá-los
+%Use os ambientes abaixo
+\newtheorem*{theorem*}{Teorema}
+\newtheorem*{lemma*}{Lema}
+
+% Evite títulos muito longos
+%\title{Uma Nova Demonstração do\\
+%Teorema de Pitágoras}
+% Se for necessário diminuir a fonte do título 
+% para caber no quadro, use
+\title{ \fontsize{24}{24}\selectfont \textit{Sempre quis ser professora de MATEMÁTICA!} \\  \fontsize{24}{24}\selectfont Célia Maria Pitangueira Gomes}
+
+% O Subtítulo é o nome da seção da revista
+% Deve ser uma palavra de origem grega
+\subtitle{Memória}
+\author{Diogo Rios e Elaís Cidely S. Malheiro}
+% A data não é necessária
+%\date{October 2023}
+% Não se preocupe com a numeração
+% das páginas ou com o número da edição
+\newcommand{\superau}{\textsuperscript{\underline{a}}~}
+\newcommand{\superou}{\textsuperscript{\underline{o}}~}
+\renewcommand{\sepdecorada}{%
+  \vspace{0.4cm} % Espaço antes
+  \begin{center}
+    \begin{tikzpicture}
+      % Cria uma linha de 5 ornamentos (índices -2, -1, 0, 1, 2)
+      \foreach \x in {-2,-1,0,1,2}
+        \node[color=olivadark] at (\x*1.1,0) {\pgfornament[width=1.1cm]{39}};
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.1cm} % Espaço depois (curto para colar no título)
+}
+
+\begin{document}
+\raggedbottom
+
+\setcounter{page}{\memoriapage}
+\maketitle
+
+\textit{"Escolhe um trabalho de que gostes e não terás que trabalhar nem um dia na tua vida"}. 
+
+Frase atribuída à Confúcio 
+
+\section{Introdução}
+Como os leitores têm acompanhado, a Revista de Matemática Hipátia tem trazido, a cada número, uma seção onde apresenta um texto referente à memória de pessoas que marcaram a trajetória do Instituto de Matemática e Estatística da UFBA em seus mais de cinquenta anos.   
+
+Neste número trazemos a textualização de parte de uma entrevista da professora aposentada do Departamento de Matemática, Célia Maria Pitangueira Gomes, concedida em julho deste ano como ação do Projeto de extensão “Memórias da Matemática na UFBA”.
+
+\begin{figure}[htb!]
+\includegraphics[width=8cm]{Célia.jpg}
+\caption[]{\protect\footnotemark}   
+\end{figure}
+
+\footnotetext{
+As fotografias em preto e branco foram submetidas a tratamento digital conservativo, limitado a ajustes tonais, luminosidade, contraste, nitidez e resolução, sem reconstrução generativa ou alteração dos elementos constitutivos das imagens originais.}
+
+A professora Célia, ou “Celinha”, como é referida por muitos colegas, ingressou como estudante do Curso de Matemática, quando ainda era vinculado à Faculdade de Filosofia da UFBA. Sua trajetória na Instituição perfaz praticamente trinta anos, desde sua entrada como estudante (1964) até sua aposentadoria (1993). Mas, cabe ressaltar que sua saída não a afastou do IME, o que, inclusive, talvez explique a escolha da epígrafe deste artigo pela própria professora. 
+
+De lá para cá ela segue sendo uma figura muito presente no Instituto e certamente quem o frequenta já se encontrou com ela nos corredores ou nas diversas atividades institucionais das quais ela sempre participa. Destacamos ainda “em seu currículo” que se trata de uma guardiã da memória do Instituto, sendo uma das principais organizadoras de encontros de confraternização entre os colegas, docentes e técnicos de diversas gerações, como foi o mais recente, o almoço de aniversário da querida de todos, Dona Zezé.  
+
+A professora Célia Maria Pitangueira Gomes nasceu em 14 de novembro 1945, na casa dos seus avós maternos, um casarão no Largo 2 de Julho, em Salvador, Bahia, em uma época que ainda era muito comum os partos serem feitos em casa. Aos 5 anos já morava com a sua família no bairro da Barra, onde iniciou os estudos em uma escolinha próxima à sua casa.
+
+
+
+\section{A decisão de ser professora}
+Tive uma infância feliz e dizem que fui uma menina traquina, mas já brincava de ser professora das amiguinhas. Meu interesse pela Matemática começa ainda nessa época. Meu pai era professor de matemática, mas como quase todos os professores de matemática da época, era engenheiro de formação. Ele ensinava em vários colégios e, inclusive, foi professor de Martha Dantas \footnote{Martha Maria de Souza Dantas (1925-2011) foi professora emérita da UFBA e uma referência amplamente conhecida a respeito do papel das mulheres na trajetória do Instituto de Matemática e Estatística. Ver \cite{Menezes2019}.} e de Lolita\footnote{Lolita Carneiro de Campos Dantas foi professora e primeira diretora Instituto de Matemática da UFBA, exercendo o cargo de 1968 até 1971. A respeito dela e outros docentes do Instituto referidos neste texto ver \cite{IMEUFBA}}, entre outras que depois se tornaram professores na UFBA. Em particular, ensinava no colégio onde eu estudava desde os 6 anos, o Colégio Nossa Sra. das Mercês\footnote{O Colégio Nossa Senhora das Mercês foi uma importante instituição de ensino de Salvador (1897-2022).}, das freiras Ursulinas e que a minha mãe também estudou. Lembro de ficar com o meu pai enquanto ele corrigia as provas: ficava junto olhando. As alunas dele, depois, queriam que eu dissesse se passaram: “- \textit{Celinha, venha cá}” [risos]. Isso eu, menina, no primário!  
+
+\begin{figure}[htb!]
+\includegraphics[width=8cm]{Pai2.jpg}
+\caption{Prof.\superau Célia Gomes com o seu pai em sua colação de grau. 1968.}   
+\end{figure}
+
+No entanto, eu me entusiasmei mesmo com a Matemática a partir do 1\superou ano do Ginásio\footnote{Tanto o Primário, que consistia ao que hoje é conhecido como primeiros anos do Ensino Fundamental, quanto o Ginásio, que corresponde hoje aos anos finais do Ensino Fundamental, foram extintos pela Lei 5.692/71, que dividiu a Educação Básica em 1\superou e 2\superou graus. Ver: \cite{Lei5692}.}, como aluna de Dona Carmen Batalha. Foi com ela que eu realmente comecei a gostar e a me interessar muito por Matemática. E a gente estudava direto. À essa altura, eu e Lula, como costumava chamar, Maria Lúcia Borges Gomes\footnote{Professora Aposentada do IME.}, que foi minha colega e amiga desde a entrada do Ginásio e que posteriormente também fez Matemática.
+
+A propósito, quando terminamos o Ginásio, eu e Lula já sabíamos que faríamos vestibular para Matemática!  
+
+Após o final do Ginásio tivemos que mudar de colégio, porque deixou de ter o Científico nas Mercês, passando a ter somente o Curso Pedagógico, chamado na época de Normal, e o Clássico\footnote{A divisão entre o Científico e o Clássico aconteceu em 1942, e se tratavam de duas modalidades de formação, hoje correspondentes ao atual Ensino Médio. Ver: \cite{Decreto4244}. Já o Curso Normal, também uma modalidade de Ensino Secundário, foi criado ainda no século XIX e tinha como finalidade a formação de professores primários.}.  Então, nós saímos e fomos para o Severino Vieira, Colégio Estadual que existe até hoje.  
+
+Essa vontade de ser professora de Matemática começou tão cedo que meu pai que era engenheiro, e meu irmão que fazia Arquitetura, perguntavam:  “\textit{- Por que você não faz Engenharia?}” e eu respondia “\textit{- Porque eu não quero, quero fazer Matemática!}”. Eu queria mesmo era ser professora, e professora de matemática, desde sempre. 
+
+Meu tempo de estudo no Severino foi fundamental para a decisão da minha carreira, porque lá era um ambiente diferente. O terceiro ano, então, foi fundamental porque tivemos Dona Martha como professora e Dona Martha era Dona Martha! 
+
+Nas aulas de Dona Martha a gente ficava embevecida, as aulas com ela eram uma maravilha, entusiasmava a gente. Ela foi muito adiante no Programa de terceiro ano, mostrou para gente que tinha muito mais coisas para aprender do que aquilo visto no Ginásio ou mesmo que estava vendo lá no Colégio. 
+
+Além disso, foi ela que nos trouxe a informação do Instituto de Matemática, entendeu? De que existia um grupo diferente, que estudava Matemática realmente, então, foi ela deu essa visão à gente. Ela conversava muito comigo e Lula, exatamente pela tendência que a gente tinha, tanto que a gente se sentava na primeira fila, na primeira cadeira [risos] para acompanhar tudo... 
+
+\section{Minha chegada na Universidade}
+Saímos do Colégio e entramos, em 1964, direto para o Curso de Matemática que na época era na Faculdade de Filosofia (FF) e, também, passamos a frequentar o Instituto de Matemática e Física (IMF)\footnote{Criado em 1961, com caráter de centro de estudo e pesquisa, o IMF foi desmembrado em Instituto de Matemática e Instituto de Física, na Reforma Universitária de 1968. Ver: \cite{IMEUFBA} }, de “entronas”! Por que digo isso? O Instituto não era ligado à FF, era um órgão suplementar, vamos dizer assim, e quando eu e Lula fomos para lá não havia atividades específicas para os alunos da Matemática da FF, mas a gente se sentava na escada e ficava estudando, porque eu não tinha nem lugar direito para se sentar, mas ficava lá.  
+
+Depois Adarcy\footnote{Adarcy Maria Penna Costa foi vice-diretora do IME de 1980 a 1982 e, após aposentadoria da professora Arlete, assumiu a direção pró-tempore até 1984 |.} foi nossa professora e aí sim nós começamos a participar das atividades no Instituto. Já a partir do segundo ano do Curso tivemos bolsa de Iniciação Científica do CNPq, sob a orientação de Catunda\footnote{Omar Catunda (1906-1986) foi professor catedrático de Análise Matemática da Faculdade de Filosofia, Ciências e Letras da USP, instituição na qual se aposentou em 1962. Logo após, se mudou para Bahia para assumir a direção do IMF em 1963. Ver: \cite{IMEUFBA}}, isso no Instituto, não na Faculdade. Eram dois tempos diferentes: na Faculdade era o curso formal com aulas à tarde, e passávamos as manhãs no Instituto, onde assistíamos e participávamos de seminários, que consistiam em nossas atividades como bolsistas.
+
+\begin{figure}[htb!]
+\includegraphics[width=8cm]{Lula1.jpg}
+\caption{Prof.\superau Célia e sua colega e amiga Lula. 1968.}   
+\end{figure}
+
+Foi isso até o quarto ano, então, nós ficamos frequentando o Instituto, eu e Lula. As outras colegas não iam, faziam só o curso regular. Verinha\footnote{Vera Lúcia da Conceição B. Wasconcellos, professora aprosentada do IME.}, Eliza\footnote{Eliza Maria Ferreira Veras da Silva (1944 - 2025) foi vice-diretora entre 1984 e 1988.} e etc. entraram no Instituto muito depois, já formadas, já como professoras.  
+
+Eu me formei em dezembro de 1967 e, em março 68, eu já estava dando aula como assistente de Catunda no Instituto de Matemática, que hoje é o Instituto de Matemática e Estatística, pois o Curso de Matemática já tinha passado para lá. 
+
+Eu dava as aulas de exercício nas turmas dele. Eu adorava Catunda, mas foi um ano de sofrimento por várias razões, inclusive porque foi 1968... 
+
+Antes disso, deixa eu explicar uma coisa: quando Catunda veio para Salvador, ele já tinha um problema e já não conseguia ler. Então, ele escrevia tudo, dava aula e a gente lia para ele. Logo que entrei fui assistente dele numa turma de cálculo para os alunos de Matemática e Física. Ele começava a dar aula e ia divagando. Ia adiante, ia generalizando, ia generalizando... Os alunos ficavam completamente perdidos! Então, qual era a minha função na aula de exercício? Traduzir o que Catunda tinha dado e dar os exercícios.  
+
+Sofri, mas foi bom! Sofri porque ele ia longe, aí depois voltava. Justamente por essa dificuldade dele, às vezes ele chegava no quadro, tarara... e daqui a pouco parava... “- \textit{Professor, o senhor fez isso, fez aquilo...}”, aí ele voltava. Foi um ano pesado, sem contar que o ano de 68 foi mais pesado ainda.  
+
+Um ano pesado por várias razões. Primeiro a Reforma Universitária, em que todo mundo que ensinava Matemática, em todas as unidades da Universidade veio trabalhar no Instituto de Matemática. Era Estatística, Matemática, os professores da Escola Politécnica, da Escola de Arquitetura... Todo mundo veio para cá. Ficamos com quatro departamentos: Matemática Geral, que dava as disciplinas básicas e que, de um modo geral, eram os professores que vieram da Politécnica; Matemática Pura, que era o pessoal do Instituto de Matemática e Física; tinha o de Matemática Aplicada e logo depois foi criado o de Processamento de Dados. 
+
+Além disso, foi um ano de ditadura pesada. Quando chegou setembro houve uma greve geral que nós não tínhamos o direito de fazer nada dentro do Instituto a não ser fazer a folha de pagamento.
+
+Em março do ano seguinte nós já fomos para o mestrado, mas nem deu tempo de decidirmos direito. Elon\footnote{Elon Lages Lima (1929-2017) foi professor emérito do Instituto de Matemática Pura e Aplicada. Ver: \href{https://impa.br/autor/elon-lages-lima/}{Site do IMPA}.} esteve aqui e era o diretor da área de Matemática lá na PUC-Rio. Ele já era conhecido e veio dizendo que estavam com mestrado lá na PUC e queria levar umas de nós para lá.  
+
+Arlete\footnote{Arlete Cerqueira Lima – Professora aposentada do DMAT, foi diretora do IME entre 1980 e 1982.} virou para mim e para Jolândia\footnote{Jolândia Serra Vila é professora aposentada do IME.} e disse assim: “- \textit{Elon está convidando para ir fazer mestrado na PUC. Vocês têm até de tarde para resolver}”. Isso foi em dezembro, em janeiro Alberto Azevedo\footnote{Professor Doutor em Matemática, Alberto de Carvalho Peixoto de Azevedo (1933 - 2014) se tornou membro da Academia Brasileira de Ciências, em 1971. Ver: \href{https://www.abc.org.br/membros/alberto-de-carvalho-peixoto-de-azevedo/}{Site da ABC}} veio para aqui, nós fizemos o curso de Versão em Álgebra com ele e em março já estávamos lá.  
+
+Tem um detalhe interessante: no início de 69 foi o primeiro vestibular unificado da Universidade e toda a organização foi feita dentro do Instituto de Matemática. Passamos as madrugadas fazendo cartão para pendurar nas cadeiras... nós organizamos a aplicação daquele vestibular na Universidade toda, isso enquanto fazíamos o curso de Álgebra de Alberto e me preparava para morar fora. 
+
+Essa história também é interessante. E cheia de traumas! [risos]. Elon levou a gente para PUC, mas não considerou a diferença entre o nível que a gente tinha aqui e o da turma de lá. Era uma turma especial de “geniozinhos”... ele estava dando aula de Análise I e botou a gente lá dentro. Na saíde disse pra ele: “- \textit{vou arrumar minha mala e vou embora. Não entendi nada do que você estava falando, nada!}”. “- \textit{Calma, Célia, calma!}”. Aí Alberto Azevedo disse: “- \textit{Calma, você vai aos pouquinhos, vai avançando que vai chegar lá}”. 
+
+A alternativa foi irmos assistir aula de análise e de álgebra mesmo, mas na graduação. Foi dureza, porque a gente estava assistindo isso na PUC, mas, ao mesmo tempo, nós fomos aproveitar e começamos a fazer aula no IMPA também, que funcionava no centro da cidade, na Rua Luis de Camões, porque tinha essa possibilidade, como um convênio, tanto que alguém poderia fazer um curso no IMPA que também era aproveitado na PUC. Nós passamos dois anos fazendo isso e todos os cursos que fizemos no IMPA foram considerados.  A maioria dos créditos, de Jolândia e meus, foi do IMPA, não da PUC. Eu fiz muito mais cursos no IMPA do que na PUC. Considero até que foi o IMPA que me deu o mestrado, na verdade. 
+
+Voltamos para a Bahia depois de dois anos, e ficamos escrevendo a dissertação de mestrado daqui. Voltamos em 1971 e em 73 eu defendi minha dissertação, ainda era um período que a Universidade estava se organizando em função da Reforma Universitária. Aí, eu comecei a minha vida de professora mesmo! 
+
+No final daquele ano que voltei do Rio de Janeiro, Lula foi para lá porque o marido dela foi transferido, aí ela fez mestrado e acabou ficando um período mais longo por lá em função de questões familiares. Quando voltou prestou concurso para o Instituto.  
+
+Em 1975, Jolândia e eu fomos para o IMPA para começar uns cursos de iniciação ao doutorado. Mas, o reitor que tinha tomado posse naquele ano exigiu o retorno de todos os docentes do Instituto que estavam fora com bolsa, justificando em função dos altos índices de reprovação da disciplina de Matemática do Ciclo Básico, uma disciplina que passou a fazer parte de todos os cursos com a Reforma Universitária.  
+
+Mas veja só: era um absurdo o que tinha… porque a Universidade fez uma Reforma pela metade. Todos os alunos que entravam faziam esse ciclo básico para depois, então, escolherem para onde ir. Mas, tinha gente que não queria saber de Matemática, não queria saber mesmo! Não tinha metodologia, não tinha didática que fizesse... porque eles não estavam ali interessados nisso. Por isso que a reprovação era tão alta, realmente. E o reitor, na hora que assumiu, mandou voltar todo mundo que estava. Na ocasião, inclusive, uma colega pediu demissão, fez o mestrado e depois foi para a Paraíba. 
+
+\section{Já como professora da UFBA}
+
+Como contei antes, eu entrei no Instituto, no meu caso e no de Lula, a gente veio do Instituto de Matemática quando ele ainda não tinha nada de formalidade. Logo que entrei na UFBA, eu era professora assistente de Catunda nas turmas de Cálculo para os cursos de Matemática e Física, mas a classificação formal era de “auxiliar de ensino”, que era o primeiro nível... 
+
+Quando voltamos do mestrado, já éramos professoras-assistentes, já não era mais como auxiliar de ensino, era nosso nível na carreira.   
+
+Eu dava Álgebra Linear para Engenharia, um semestre eu dei um curso de Lógica para o pessoal de Filosofia, mas, normalmente, era para Matemática e Física eventualmente, também dava alguma coisa para Processamento de Dados. Também, durante um tempo eu orientei a Iniciação Científica. 
+
+Eu sempre gostei muito de dar aula. Acho que era uma coisa muito natural a minha forma de dar aula e o meu relacionamento com meus alunos. Porque eram alunos de Matemática, então eram muito interessados. Às vezes, muito fracos também. A gente tinha que diferenciar o aluno que ia para um Bacharelado e estava interessado em continuar, e o aluno que ia fazer Licenciatura, que a gente tratava de olhar bem mais essa parte didática.  
+
+Fazia muito seminário também, até com os alunos mesmo, mas eu gostava de colocá-los para funcionar mesmo. Isso eu fazia muito com os alunos de Matemática, os de Engenharia não, mas os de Matemática, a maneira de fazer era essa.  
+
+\begin{figure}[htb!]
+\includegraphics[width=8cm]{GD1.jpg}
+\caption{Prof.\superau Célia Gomes na Escola de Geometria Diferencial com Prof. Manfredo e Prof. Enaldo. 1988.}   
+\end{figure}
+
+Eu gostava muito de usar os livros, principalmente, para procurar aplicações... Claro, eu seguia um livro base, por exemplo, em Topologia era o livro do Elon; Geometria Diferencial, o livro do Manfredo\footnote{Manfredo Perdigão do Carmo (1928 - 2018) foi importante pesquisador do Instituto de Matemática Pura e Aplicada. Ver: \href{ https://impa.br/autor/manfredo-perdigao-do-carmo/}{Site do IMPA}}; Variáveis Complexas... Mas, também usava os livros para procurar coisas mais diferentes, eu tentava fazer isso. Nesse ponto, no início, enquanto o Catunda estava aqui, ele até ajudava muito a dar palpite para a gente, dizer onde achar.  
+
+Acho que o mais importante seria provocar mais o aluno, vamos dizer assim; então, fazê-lo ir procurar mais, isso eu fazia de vez em quando. Era bom porque a biblioteca era aqui mesmo, a gente tinha um acesso muito fácil. Inclusive, nunca me conformei com a mudança da Biblioteca daqui\footnote{Em 2016, foi inaugurada a Biblioteca Universitária de Exatas Omar Catunda, em frente ao Instituto de Física da UFBA, que passou a abrigar o acervo de Matemática e Estatística. Ver: \href{https://ufba.br/ufba_em_pauta/ufba-inaugura-biblioteca-de-exatas-no-campus-de-ondina}{Notícia no site da UFBA.}}. Eu acho que a biblioteca devia estar aqui dentro. Porque para o aluno ir lá, para olhar... embora agora não precise mais nada disso, vai para o celular e olha, e acabou a história. Mas, livro é livro!  
+
+Quando você dá aula, você vai ver também muitos tipos de aluno... O quanto você pode ir, o quanto você tem que ajudar, e o quanto você pode incentivar e buscar mais porque ele tem mais potencial. Isso para mim era a coisa fundamental. Tanto nas aulas mesmo, como na Iniciação Científica. Eu gostava de fazer muito isso, porque eu acho que eu sempre me dei muito bem com os alunos. De um modo geral, eu sempre me dei muito bem. 
+
+Um exemplo muito interessante foi uma disciplina que dei para Filosofia. Imagine: era Lógica Matemática para aluno de Filosofia, que você não saía das quatro operações. Então, claro, mas dava para fazer, porque Lógica você faz, não é? E aí você tem que ir buscar isso no \textit{País das Maravilhas}, você tem que buscar não sei o quê para incentivar o pessoal de Filosofia. Foi um semestre só que eu dei aula para eles, mas deu certo, eles funcionaram direitinho.  
+
+Eu acho que eles tinham Lógica no Curso de Filosofia, e me inventaram essa história de Lógica Matemática, um negócio complicado. E tinha muito que fazer mais raciocínio do que ficar trabalhando com tabelinha, com não sei o quê... com eles era na base de frases, de sentenças, para você introduzir. Foi nessa base. 
+
+Eu gostava mesmo era de dar aula para Matemática e para Física. Era outra coisa! Os alunos de Matemática e de Física tinham muitas dificuldades. De Engenharia... Alunos de Engenharia Elétrica eram bons, mas o de Civil... como é que eles chamavam? “Álgebra de Lenhar” [risos]. Eles chamavam Álgebra de Lenhar! 
+
+Voltando para nossos alunos, se me pedissem para mencionar algum que me marcou... complicado, mas... por exemplo, Adelmo\footnote{Adelmo Ribeiro de Jesus - Professor aposentado do IME, foi diretor do Instituto de 1992 a 1996.} foi da primeira turma, foi de 67. Adelmo foi aluno de Catunda e meu, então foi de 68. Adelmo, Zé Fernandes\footnote{José Fernandes Silva Andrade- Professor aposentado do IME, foi vice-diretor do Instituto de 1996 a 1999, e assumiu a direção de 1999 a 2003.}... Zé Fernandes foi um aluno excepcional sempre. Mas tem muito aluno que me marcou. Tem Thierry \footnote{Thierry Corrêa Petit Lobão - Professor Associado do IME.}, Mas tem muito aluno antigo, mesmo na área de Licenciatura. Até hoje eu tenho muito contato com muitos alunos de Licenciatura, que foram minhas alunas e alunos. Mas fora os que já estão aqui, não é? Porque aí Miriam\footnote{Miriam Fernandes Mascarenhas - Professora aposentada do IME.}, Ilka\footnote{Ilka Rebouças Freire - Professora aposentada do IME, foi diretora do Instituto de 1996 a 1999}... tem mais... Rita\footnote{Rita de Cássia de Jesus Silva - Professora Titular do IME.}, por exemplo, que não foi minha aluna de disciplina, mas foi orientanda de Iniciação Científica.  
+
+Tem alunos que a gente tem um entrosamento e um destaque muito maior. Tem uma pessoa, uma aluna que já faleceu, que foi colega de Adelmo: Ana Maria Costa, que foi professora daqui também. Era uma pessoa inteligentíssima e que tinha muito potencial. Era uma pessoa que, se ela continuasse... só que ela era extremamente perfeccionista, tudo dela tinha que ser muito bem, ou então não servia.  
+
+Uma vez nós tivemos uma discussão seríssima por causa disso, por causa da defesa da dissertação de mestrado dela, que Gosula\footnote{Gosula Narayana Reddy - Professor aposentado do IME.} era o orientador. Ela não queria apresentar a dissertação porque disse que não estava boa, mas Gosula dizia que tava, aí ela disse que não queria, e então foi parar no conselho de coordenação: “Ana Maria não queria apresentar”.  
+
+Eu estava no colegiado de pós-graduação e eu tive a seguinte posição: como todos os alunos apresentavam a dissertação de mestrado, ela não podia deixar de apresentar. Mas, por que que ela não queria? Porque ela achava que a dissertação ainda não estava pronta, e Gosula dizia que aquilo ali estava bom, que depois ela poderia desenvolver. Acontece com todo mundo: você vai fazendo, vai fazendo, você acha que tem mais. Então, tem que ter o ponto de corte para depois você continuar o que você quisesse. Mas ela não se conformava, Ana Maria era mesmo uma pessoa destaque. Faleceu muito nova. 
+
+O que mais poderia falar de meus alunos... tive muito aluno bom. Eu me lembrei agora desses que estão aqui mais próximos: Thierry, Adelmo, Zé, Ilka...  
+
+
+\section{Da Atuação como Gestora}
+
+Na sequência que cheguei do mestrado no Rio passei a participar do Colegiado de Matemática, fui coordenadora do Colegiado por quatro anos, eu acho, dois anos e mais dois. Também já fui chefe do Departamento, fazia parte do Colegiado do Mestrado\footnote{A professora se refere ao Mestrado em Matemática da UFBA, criado em 1968, logo após a fundação do Instituto de Matemática.Ver: \href{https://pgmat.ufba.br/pt-br/apresentacao}{Site do Programa de Pós-Graduação do IME.}}, como comentei anteriormente, e participava também do Colegiado de Física. Eu fazia parte, porque tinha que fazer, precisava de gente para isso. 
+
+\begin{figure}[htb!]
+\includegraphics[width=8cm]{Colação1.jpg}
+\caption{Prof.\superau Célia Gomes em uma colação de grau do IME, como coordeandora do curso.}   
+\end{figure} 
+
+Eu adorava ser coordenadora do Curso. Isso daí eu adorava! Adorava porque é orientação, porque... era a gente que fazia matrícula naquela época e era tudo manual. Eu passava o dia da matrícula ajudando os alunos e escolhendo coisas para ele fazerem. Essa orientação de aluno, para mim, na coordenação, era o que eu mais gostava. Coordenação de colegiado era outra coisa, que não era chefia de departamento. Chefia de departamento para mim é que é administrativo, coordenação de colegiado não é administrativo.  
+
+
+ Na minha época nós passamos por uma reforma curricular. Eu me lembro que nós fomos para um evento... um Encontro de Matemática, em Fortaleza. Eu e Jolândia. Nós levamos para apresentar, inclusive, a proposta de reforma curricular que nós estávamos acabando de fazer aqui. Foi bem interessante essa apresentação. 
+
+Na verdade, quando o Curso veio pra cá, saído da Faculdade de Filosofia, a gente teve que fazer o currículo todo. Lembro que Jolândia e eu participamos muito nisso. Não só da graduação como do mestrado, porque quando nós chegamos do mestrado, estava sendo organizado o mestrado aqui ainda. Embora já estivesse funcionando, já tivessem mestres por aqui, ainda estava em fase de organização, aí ajudei, participando do colegiado e na organização de disciplinas e tal. Participamos muito nisso! 
+
+Na época de nosso retorno, tanto a Licenciatura quanto o Bacharelado, estavam criando uma outra mentalidade... foram muitas diferenças, o Mestrado começou, o Bacharelado amadureceu... Com o início do Mestrado – quer dizer, as meninas fazendo mestrado –, algumas fazendo mestrado aqui, então, a gente conseguia oferecer no Bacharelado, por exemplo, disciplinas que muitas vezes não eram dadas...  
+
+Eu acho que o amadurecimento que a gente teve conseguiu ser transferido para o currículo. Inclusive, em algumas disciplinas, acho que a gente conseguiu até introduzir coisas que não tinham no início. Foi uma mudança muito radical entre a Faculdade de Filosofia e o Curso que era feito aqui. Foi uma mudança bastante grande. 
+
+Tivemos muitas mudanças, inclusive no Mestrado. Claro que disciplina no Mestrado era um negócio mais complicado, porque dependia de professor que viesse etc., mas eu acho que a gente conseguiu arrumar direitinho as coisas.  
+
+Outra coisa que a gente fez muito também foi uma atualização da biblioteca. Como Lolita já estava como diretora, ela conseguia verba para a biblioteca, a gente se sentava lá realmente com a experiência que a gente teve de biblioteca do IMPA. 
+
+Não poderia deixar de contar que tínhamos um entrosamento muito bom. O grupo mais novo, eu, Jolândia, Verinha, nós éramos muito entrosadas, muito amigas, trabalhávamos juntas e íamos para a praia juntas, nós íamos para festas juntas. Nós tínhamos um entrosamento muito interessante e isso ajudava muito aqui. Se você tinha um problema, ou você queria resolver uma coisa e não conseguia, trabalhava-se junto.  
+
+Éramos muito entrosadas naquele trabalho de “todo dia”, o trabalho de aula… a gente tinha muita, muita ligação. Era uma equipe muito boa. Eu acho que o que o Instituto tinha uma equipe muito boa e muito entrosada. Você vê que até hoje a gente consegue fazer alguns encontros com os colegas daquela época, mesmo incluindo algumas pessoas das gerações de vieram depois. 
+
+Considero que a gente transferiu muito para as gerações seguintes esse comportamento de equipe, de entrosamento. Não sei se hoje continua, mas a gente conseguiu fazer. 
+
+Em 1988 eu ainda assumi a direção do Instituto e fiquei até 1992. No ano seguinte me aposentei. Bom, aí já são outras memórias...
+
+
+\begin{figure}[htb!]
+\includegraphics[width=8cm]{Posse.jpg}
+\caption{Prof.\superau Célia Gomes em sua posse como diretora do IME, na reitoria. 1988.}   
+\end{figure}
+
+
+%\vspace{0.5cm}
+
+\sepdecorada
+
+Sem dúvida, outras tantas memórias podem nos ser contadas pela professora Célia. Aqui, trouxemos apenas uma pequena parte do que ela já nos contou, enquanto aguardamos a oportunidade de retomar a entrevista com ela sobre sua trajetória profissional.  
+
+Sua narrativa é particularmente interessante para a preservação da memória do Instituto se considerarmos, como dissemos antes, que ela poderia ser identificada como uma guardiã ou mediadora da memória\footnote{A ideia de que algumas pessoas desempenham o papel de guardiões da memória está muito ligada às discussões, no campo da História, sobre memória e família, em que o indivíduo assume uma função social de preservar a identidade coletiva e o faz colocando muito de si mesmo e de seus pontos de vista nos fatos que conta (BARROS, 1989).} do IME, papel que assume ao cuidar do interesse coletivo de manter o elo entre diferentes gerações de pessoas comprometidas com a construção e consolidação do Instituto, mais particularmente do Departamento de Matemática, do qual faz parte, agora, como aposentada.   
+
+Encerramos esta seção da Hipátia com uma foto tirada no encontro mais recente, o aniversário de Dona Zezé, celebração que faz parte da “agenda anual” do grupo, mobilizada por ela e outros integrantes do IME que reconhecem a importância de manter vivo o vínculo de uma história experienciada há algumas décadas e que vai se renovando com a acolhida generosa dos que chegaram a menos tempo.
+
+\begin{figure}[htb!]
+\includegraphics[width=8cm]{almoco.png}
+\caption{Encontro de gerações do IME. Julho de 2026.}   
+\end{figure}
+\newpage
+
+\nocite{*}
+
+\bibliography{memoria}
+
+\pagebreak
+
+
+
+
+% Mini bios 
+% Seja informal e divertido
+% Prefira fotos com fundo branco
+\begin{wrapfigure}{L}{2.7cm}
+	\centering
+	\includegraphics[width=3cm]{Diogo.jpg}
+\end{wrapfigure}\noindent
+Diogo Franco Rios é sergipano de família baiana do sertão. Possui graduação em Licenciatura em Matemática pela UEFS, mestrado e doutorado em Ensino, Filosofia e História das Ciências pela UFBA/UEFS. Pesquisador em História da Matemática e da Educação Matemática. Atualmente é docente em Colaboração Técnica no Departamento de Matemática do
+IME/UFBA. Coordena três projetos: Memórias da Matemática na UFBA, Cineclube de História da Matemática e Seminários de Educação Matemática, além de integrar o projeto de extensão PECMat. Canta, fotografa, escreve poesia e produz artesanato, como formas de expressão e autocuidado.
+
+
+\vspace{2cm}
+\begin{wrapfigure}{L}{2.7cm}
+	\vspace{-10pt}
+	\centering
+	\includegraphics[width=3cm]{Elais.jpeg}
+\end{wrapfigure}\noindent
+Elaís Cidely S. Malheiro é baiana, nascida na cidade de Macaúbas. Possui graduação e mestrado em matemática pela UFBA, doutorado em matemática pelo IMPA e, desde 2015, é professora do IME-UFBA. Sua área de pesquisa é Sistemas Dinâmicos, com ênfase em Teoria Ergódica. Atualmente, é coordenadora regional do PIC Jr. OBMEP na Bahia. Além disso, coordena os projetos de extensão "Projeto Egressos dos Cursos de Matemática da UFBA, Conectando Passado, Presente e Futuro no IME"(PECMat) e "Memórias da Matemática na UFBA", além de atuar em outros projetos de extensão, como o "Treinamento Olímpico de Matemática da UFBA"(TOM). Na adolescência,  tocou bateria em uma banda do colégio. Durante o doutorado, tocava alfaia em um grupo carioca de maracatu. Mas desde 2021, tem a atividade física como parte indispensável da sua rotina.
+
+
+\end{document}

@@ -1,0 +1,839 @@
+\documentclass{hipatia}
+\usepackage{lipsum}
+%Use \DeclareMathOperator para definir novos
+% operadores para o modo matemático
+\DeclareMathOperator{\sen}{sen}
+
+%Evite numerar teoremas
+%Prefira nomeá-los
+%Use os ambientes abaixo
+\newtheorem*{theorem*}{Teorema}
+\newtheorem*{lemma*}{Lema}
+\def\IE{\textit{i.e.}}
+\def\Eg{\textit{ex.~gr.}}
+\def\EG{\textit{Ex.~gr.}}
+\def\eg{\textit{e.g.}}
+\def\ibid{\textit{ibid.}}
+\def\Ibid{\textit{Ibid.}}
+\def\etseq{\textit{et seq.}}
+\def\sic{\textit{sic}}
+
+
+% Evite títulos muito longos
+\title{Astrologia}
+% Se for necessário diminuir a fonte do título 
+% para caber no quadro, use
+% \title{ \fontsize{28}{28}\selectfont Uma Nova Demonstração do\\  \fontsize{28}{28}\selectfont Teorema de Pitágoras}
+
+% O Subtítulo é o nome da seção da revista
+% Deve ser uma palavra de origem grega
+\subtitle{História}
+\author{W.W. Rouse Ball\footnote{Tradução do capítulo~X
+(\textit{Astrology}) de \textit{Mathematical Recreations and Essays},
+4.\textsuperscript{a} ed., Londres: Macmillan, 1905. As referências
+temporais do texto (``hoje'', ``o século passado'' etc.) devem ser lidas
+a partir dessa data. A tradução foi feita pela IA Claude e revisada
+por Vinícius Mello.}}
+% A data não é necessária
+%\date{October 2023}
+% Não se preocupe com a numeração
+% das páginas ou com o número da edição
+\newcommand{\chapindex}[1]{}
+\tikzset{
+  contorno/.style={line width=.5pt,black!70},
+  horizonte/.style={line width=.7pt,black},
+  cuspide/.style={line width=.45pt,olivadark},
+  equador/.style={line width=.6pt,red!70!black},
+  back/.style={dashed,opacity=.45},
+  casa1/.style={fill=olivalight!80!olivadark,opacity=.55},
+  ponto/.style={black},
+  marca/.style={red!70!black},
+  rotulo/.style={font=\small,inner sep=1.2pt},
+  num/.style={font=\small\bfseries},
+  titulo/.style={font=\normalsize},
+}
+\usepackage{marvosym}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\begin{document}
+\setcounter{page}{\historiapage}
+\maketitle
+
+
+
+\textsc{Os astrólogos} professavam ser capazes de prever o futuro%
+\chapindex{Astrology@\textsc{Astrology}}%
+\chapindex{Horoscopes@\textsc{Horoscopes}}%
+\chapindex{Raphael on Astrology},
+e, dentro de certos limites, de controlá-lo. Proponho apresentar
+neste artigo um relato conciso das regras que utilizavam para esse
+fim\footnote
+{Baseei-me principalmente no \textit{Manual of Astrology} de Raphael---cujo
+verdadeiro nome era R.C.~Smith---Londres, 1828, ao qual se referem as
+citações a Raphael doravante mencionadas; e nos escritos de
+Cardano\index{Cardan}, especialmente seu comentário à obra de
+Ptolomeu\index{Ptolemy} e seu \textit{Geniturarum Exempla}. Devo também
+diversas referências e informações à \textit{History of the Inductive
+Sciences} de Whewell\index{Whewell, W.}; a diversas obras de Raphael,
+publicadas em Londres entre 1825 e 1832; e a um panfleto de
+M.~Uhlemann\index{Uhlemann on Astrology}, intitulado
+\textit{Grundzüge der Astronomie und Astrologie}, Leipzig, 1857.}.
+
+Não me propus a discutir a astrologia de períodos anteriores à Idade
+Média, pois as leis técnicas da astrologia antiga não são conhecidas com
+precisão. Ao mesmo tempo, não há dúvida de que, desde os tempos mais
+remotos de que temos informações históricas definidas, a arte era
+praticada no Oriente; que daí foi transplantada para o Egito, a Grécia e
+Roma; e que a astrologia medieval se fundou nela. É provável que as regras
+não diferissem materialmente das descritas neste artigo\footnote
+{Sobre as influências atribuídas aos planetas, ver \textit{The Dialogue of
+Bardesan on Fate}\index{Bardesan on Fate}, traduzido por
+W.~Cureton\index{Cureton on Syriac Astrology} em
+\textit{Spicilegium Syriacum}, Londres, 1855.},
+e pode-se acrescentar que os pensadores mais esclarecidos do mundo antigo
+reconheciam que a arte não tinha pretensões válidas
+%%%\PG----File: 295.png------------------------------------------------------
+à precisão. Cabe notar também que a história do desenvolvimento da arte
+cessa com a aceitação geral da teoria copernicana, após a qual a prática
+da astrologia rapidamente se tornou mero pretexto para a charlatanice.
+
+Todas as regras da astrologia medieval---à qual me limito---baseiam-se
+na astronomia ptolemaica e têm origem no \textit{Tetrabiblos}\footnote
+{Há uma tradução para o inglês por J.~Wilson\index{Wilson on Ptolemy},
+Londres [\emph{s.d.}]; e
+uma tradução francesa consta na edição Halma das obras de Ptolomeu.}
+que se diz, talvez falsamente, ter sido escrito pelo próprio
+Ptolomeu\index{Ptolemy}\footnote{N.~do~T.: hoje a autoria de Ptolomeu é amplamente aceita pelos estudiosos.}. A arte foi desenvolvida por numerosos escritores
+posteriores, especialmente por Albohazen\index
+{Albohazen on Astrology}\footnote
+{\textit{De judiciis astrorum}, ed.\ Liechtenstein, Basileia, 1571.}, e
+Fírmico\index{Firmicus on Astrology}. Este último reuniu as obras da
+maioria de seus predecessores em um volume\footnote
+{\textit{Astronomicorum}, oito livros, Veneza, 1499.}, que permaneceu
+autoridade padrão até o final do século XVI.
+
+Devo começar lembrando ao leitor que, embora houvesse acordo razoavelmente
+geral quanto aos métodos de procedimento e interpretação---que são os
+únicos que me proponho descrever---não existia algo como um código fixo de
+regras ou um livro-texto padrão. Por isso, é difícil reduzir as regras a
+uma forma precisa e definida, e quase impossível, dentro dos limites de um
+artigo, apresentar referências detalhadas. Ao mesmo tempo, a prática dos
+elementos básicos da arte era razoavelmente bem estabelecida e uniforme, e
+não tenho dúvida de que meu relato, até onde vai, é substancialmente
+correto.
+
+\phantomsection
+\addcontentsline{toc}{section}{Os dois ramos: astrologia natal e
+horária}
+Havia dois problemas distintos com que os astrólogos se preocupavam. Um
+era a determinação, em linhas gerais, da vida e da sorte de um consulente:
+isso era conhecido como \emph{astrologia natal}\index{Natal Astrology}, e
+era realizado por meio da elaboração de um \emph{mapa natal}. O outro era
+o meio de responder a qualquer questão específica sobre o indivíduo: isso
+era conhecido como \emph{astrologia horária}\index{Horary Astrology}.
+Ambos dependiam do traçado ou elaboração de um \emph{horóscopo}. A pessoa
+para quem era elaborado era conhecida como o \emph{nativo}.
+
+%%%\PG----File: 296.png----------------------------------------------------
+\phantomsection
+\addcontentsline{toc}{section}{Regras para traçar e ler um horóscopo}
+\phantomsection
+\addcontentsline{toc}{subsection}{As casas e seus significados}
+O horóscopo era traçado de acordo com as seguintes regras\index
+{HoroscopesRulesCast@\nobreak--- Rules to cast}\footnote{Raphael, pp.~91--109.}. O
+espaço entre dois quadrados concêntricos e igualmente orientados
+era dividido em doze espaços, como mostrado na
+Figura~\ref{fig:casas}. Esses doze espaços eram tecnicamente
+conhecidos como \emph{casas}\index{Houses, Astrological}; eram
+numerados consecutivamente $1, 2, \dotsc, 12$ (ver
+figura); e eram descritos como a primeira casa, a segunda
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=1.35,line width=.6pt]
+  \draw (-2,-2) rectangle (2,2);
+  \draw (-1,-1) rectangle (1,1);
+  \draw (0,2) -- (2,0) -- (0,-2) -- (-2,0) -- cycle;
+  \draw (-2,2) -- (-1,1) (2,2) -- (1,1)
+        (2,-2) -- (1,-1) (-2,-2) -- (-1,-1);
+  \foreach \p/\n in {{-1.4,0}/1, {-1.62,-0.95}/2, {-0.95,-1.62}/3,
+                     {0,-1.4}/4, {0.95,-1.62}/5, {1.62,-0.95}/6,
+                     {1.4,0}/7, {1.62,0.95}/8, {0.95,1.62}/9,
+                     {0,1.4}/10, {-0.95,1.62}/11, {-1.62,0.95}/12}
+    \node at (\p) {\n};
+\end{tikzpicture}
+\caption{As doze casas do horóscopo.}
+\label{fig:casas}
+\end{figure}
+casa, e assim por diante. As linhas divisórias eram denominadas
+\emph{cúspides}\index{Cusps, Astrological}: a
+linha entre as casas $12$ e $1$ era chamada de cúspide da
+primeira casa, a linha entre as casas $1$ e $2$ era chamada
+de cúspide da segunda casa, e assim por diante---por fim, a linha
+entre as casas $11$ e $12$ era chamada de cúspide da
+décima segunda casa. Cada casa tinha também um nome próprio---assim
+a primeira casa era chamada de casa do ascendente, a oitava
+casa era chamada de casa da morte, e assim por diante---mas como
+esses nomes são irrelevantes para meus fins, não os definirei.
+
+Em seguida, as posições que os vários signos astrológicos e planetas
+haviam ocupado num determinado momento e lugar (por
+%%%\PG----File: 297.png------------------------------------------------------
+exemplo, o momento e o lugar de nascimento do nativo, se seu mapa natal
+estava sendo traçado) eram marcadas na esfera celeste. Essa esfera era
+dividida em doze espaços iguais por círculos máximos traçados pelo zênite,
+com ângulo de $30^{\circ}$ entre dois círculos consecutivos quaisquer. O
+primeiro círculo era traçado pelo ponto Leste, e o espaço entre ele e o
+próximo círculo em direção ao Norte correspondia à primeira casa, sendo às
+vezes chamado de primeira casa. O espaço seguinte, avançando do Leste para
+o Norte, correspondia à segunda casa, e assim por diante. Cada um dos doze
+espaços entre esses círculos correspondia a uma das doze casas, e cada
+círculo a uma das cúspides\footnote{N.~do~T.: a descrição do autor não corresponde aos sistemas de casas usados na prática; ver a Figura~\ref{fig:esfera} e a nota ao final do artigo.}.
+
+\begin{figure*}[!t]
+\centering
+\tikzset{
+  ecliptica/.style={line width=1pt,orange!80!black},
+  equador/.style={line width=.7pt,red!70!black},
+  back/.style={dashed,opacity=.35},
+  casa/.style={fill=olivadark,opacity=.10},
+  constel/.style={line width=.4pt,blue!60!black},
+  estrela/.style={blue!60!black},
+  cuspidepto/.style={orange!80!black},
+  rotulo/.style={font=\scriptsize,inner sep=1.5pt},
+  signo/.style={font=\scriptsize,orange!60!black},
+  signonome/.style={font=\tiny,orange!60!black},
+  constnome/.style={font=\tiny\itshape,blue!60!black},
+  numcasa/.style={font=\scriptsize\bfseries,olivadark},
+  signodiv/.style={line width=.3pt,orange!60!black,dotted},
+  cuspideband/.style={line width=.5pt,olivadark},
+  titulo/.style={font=\footnotesize},
+  seta/.style={->,line width=.4pt,black!60},
+}
+\resizebox{\textwidth}{!}{\input{images/esfera_casas.tikz}}
+\caption{O céu de Londres ($51{,}5^{\circ}$\,N) num instante em que o
+Ascendente (Asc) está a $21^{\circ}$ de Libra e o Meio do Céu (MC) a
+$28^{\circ}$ de Câncer. (a)~A esfera celeste vista de fora, como num globo
+celeste (por isso as figuras aparecem espelhadas), com o horizonte (preto),
+o equador (vermelho), o zênite~Z, o polo celeste~P e a eclíptica (laranja),
+marcada com os signos; em azul, as constelações do zodíaco, e, tracejado, o
+que está na face oculta. As casas são as do sistema de Regiomontano, o usado
+por Lilly: círculos máximos pelos pontos Norte e Sul do horizonte que
+dividem o equador em doze partes iguais (as casas pares estão sombreadas).
+A casa~1 fica logo abaixo do horizonte, a Leste; a cúspide da casa~10 é o
+meridiano. (b)~A faixa da eclíptica desenrolada em duas metades. Os signos
+são arcos de $30^{\circ}$ contados a partir do ponto vernal, enquanto as
+constelações de mesmo nome, por causa da precessão dos equinócios, estão
+deslocadas quase um signo inteiro. Embaixo, as cúspides das casas: medidas
+na eclíptica, as casas têm extensões desiguais. Esta figura não consta do
+artigo original; foi inserida pelo editor para facilitar a compreensão.}
+\label{fig:esfera}
+\end{figure*}
+
+
+Ao delinear\index{HoroscopeRulesCast@\nobreak--- Rules to cast}\footnote
+{Raphael, pp.~118--131.} um horóscopo, era usual começar pela
+inserção dos signos zodiacais. Um signo zodiacal\index
+{Zodiac, Signs in Astrology} estende-se por $30^{\circ}$,
+e era marcado na cúspide que passava por ele: ao lado era escrito um
+número indicando a distância até onde sua influência se estendia na
+anterior das duas casas divididas pela cúspide. Em seguida, a posição dos
+planetas nesses signos era calculada, e cada planeta era marcado em sua
+casa adequada e próximo à cúspide pertencente ao signo zodiacal em que o
+planeta se encontrava; era seguido por um número indicando sua ascensão
+reta medida a partir do início do signo\footnote{N.~do~T.: na verdade, o número indica a longitude eclíptica do planeta contada a partir do início do signo, isto é, o grau do signo em que ele se encontra, e não sua ascensão reta.}. O nome do nativo e a data para a
+qual o horóscopo foi traçado eram inseridos geralmente no quadrado central.
+A Figura~\ref{fig:eduardo}, próxima ao final deste artigo, é um
+fac-símile do horóscopo de Eduardo~VI\index{Edward VI} traçado por Cardano
+e servirá como ilustração das observações acima.
+
+Estamos agora em condições de explicar como um horóscopo era
+\emph{lido}\index{HoroscopesRulesRead@\nobreak--- Rules to read|(} ou interpretado.
+Cada casa estava associada a certas questões e assuntos definidos, e a
+presença ou ausência nessa casa dos vários signos e planetas fornecia a
+resposta a essas questões ou informações sobre esses assuntos.
+
+Essas questões abrangem quase todo ponto sobre o qual se buscaria
+informação. Podem ser classificadas de forma geral como se segue. Para
+responder, no que diz respeito ao
+%%%\PG----File: 298.png------------------------------------------------------
+nativo, a todas as questões relativas à sua vida e saúde, deve-se
+consultar a casa~1; para questões relativas à sua riqueza, recorrer à
+casa~2; para seus parentes e as comunicações que lhe são dirigidas,
+recorrer à
+3; para seus pais e heranças, recorrer à 4; para seus filhos
+e diversões, recorrer à 5; para seus servos e enfermidades,
+recorrer à 6; para seu casamento e casos amorosos, recorrer à 7; para sua
+morte, recorrer à 8; para seu aprendizado, religião e viagens, recorrer
+à 9; para seu comércio e reputação, recorrer à 10; para seus amigos,
+recorrer à 11; e por fim, para questões relativas aos seus
+inimigos, recorrer à casa 12.
+
+\phantomsection
+\addcontentsline{toc}{subsection}{Os planetas e seus significados}
+Passo a descrever brevemente as influências dos planetas%
+\index{PlanetsA@Planets (astrological)}%
+\index{PlanetsS@\nobreak--- Signification of|(},
+e mencionarei em seguida as dos signos zodiacais; devo notar, porém, que
+na prática os signos eram sob muitos aspectos mais influentes do que os
+planetas.
+
+Os ``planetas'' astrológicos\index{Astrological Planets} eram sete ao
+todo, e incluíam o Sol e a Lua. Eram Saturno ou a Grande Infortuna,
+Júpiter ou a Grande Fortuna, Marte ou a Menor Infortuna, o Sol, Vênus ou
+a Menor Fortuna, Mercúrio e a Lua; essa é a ordem de seus períodos
+aparentes de revolução em torno da Terra.
+
+Cada um deles tinha um duplo significado. Em primeiro lugar, imprimia
+certas características---como boa fortuna, fraqueza etc.---nas relações
+do nativo com os assuntos ligados à casa em que estava localizado; e, em
+segundo lugar, introduzia certos objetos na casa que afetariam as relações
+do nativo com os assuntos dessa casa.
+
+Descrever a influência exata de cada planeta em cada casa implicaria uma
+longa explicação, mas o efeito geral de sua presença pode ser indicado
+aproximadamente como se segue\footnote
+{Raphael, pp.~70--90; pp.~204--209.}. A
+presença de Saturno é maligna; a de Júpiter é propícia; a de Marte é no
+geral prejudicial; a do Sol indica respeitabilidade e sucesso moderado; a
+de Vênus é razoavelmente favorável; a de Mercúrio implica ação prática rápida;
+e por fim a presença da Lua apenas fracamente
+%%%\PG----File: 299.png------------------------------------------------------
+reflete a influência do planeta mais próximo a ela, e sugere mudanças
+rápidas e inconstância. Além dos planetas, os nodos da Lua e algumas das
+estrelas fixas mais proeminentes\footnote
+{Raphael, pp.~129--131.} também tinham certas influências.
+
+Esses termos vagos podem ser ilustrados com alguns casos simples.
+
+Por exemplo, ao traçar um mapa natal, a vida, a saúde e a carreira geral
+do nativo eram determinadas pela primeira casa ou casa do ascendente, daí
+provém a expressão de que a fortuna de um homem está em ascensão. Ora, o
+planeta mais favorável era Júpiter. Portanto, se no instante do nascimento
+Júpiter estava na primeira casa, o nativo poderia esperar uma vida longa,
+feliz e saudável; e nascido sob Júpiter, teria uma disposição ``jovial''.
+Por outro lado, Saturno era o mais aziago de todos os planetas, e era
+tão potente quanto maligno. Se no instante do nascimento ele estava na
+primeira casa, sua potência poderia dar ao nativo uma vida longa, mas ela
+estaria associada a um temperamento irritadiço e infeliz, a um espírito
+avaro, vingativo, austero e pouco amável, embora constante na amizade tanto
+quanto no ódio---o que os astrólogos entendiam por caráter ``saturnino''.
+Da mesma forma, um nativo nascido sob Mercúrio, isto é, com Mercúrio na
+primeira casa, teria uma natureza mercurial, enquanto qualquer um nascido
+sob Marte teria uma inclinação marcial.
+
+Além disso, era opinião corrente que uma pessoa jovial teria seu horóscopo
+afetado por Júpiter, mesmo que esse planeta não tivesse estado no
+ascendente no momento do nascimento. Assim, o horóscopo de um adulto
+dependia em certa medida de seu caráter e de sua vida anterior. É quase
+desnecessário apontar como facilmente essa doutrina permitia ao astrólogo
+fazer a previsão dos céus concordar com fatos que eram conhecidos ou
+prováveis.
+
+Da mesma forma eram afetadas as outras casas. Por exemplo, nenhum
+astrólogo que acreditasse na arte desejaria partir numa longa viagem
+quando Saturno estava na
+%%%\PG----File: 300.png-----------------------------------------------------
+nona casa ou casa das viagens; e, se no instante do nascimento Saturno
+estava nessa casa, o nativo sempre correria considerável risco em suas
+jornadas.
+
+Além disso, cada planeta era afetado em certa medida por seu aspecto
+(conjunção, oposição ou quadratura) em relação a todos os outros planetas,
+de acordo com regras elaboradas\footnote
+{Raphael, pp. 132--170.} que dependiam de suas posições e direções de
+movimento: em particular, a distância angular entre o Sol e a
+Lua---às vezes conhecida como a ``parte da fortuna''\footnote{N.~do~T.: mais precisamente, a Parte da Fortuna é um ponto do mapa, de longitude igual à do Ascendente somada à da Lua e subtraída da do Sol; ela fica, portanto, à mesma distância do Ascendente que a Lua está do Sol.}---era considerada
+especialmente importante, e essa distância afetava o horóscopo inteiro.
+Em geral, a conjunção era favorável, a quadratura era desfavorável, e a
+oposição era ambígua.
+
+Cada planeta não só influenciava os assuntos da casa em que estava
+situado, como também introduzia certos objetos na casa. Assim, Saturno
+estava associado a avós, indigentes, mendigos, trabalhadores braçais,
+sacristãos e coveiros. Se, por exemplo, ele estava presente na quarta
+casa, o nativo poderia esperar uma herança de alguma dessas pessoas; se
+estava presente na décima segunda casa, o nativo devia ter cuidado com as
+consequências da inimizade de qualquer uma dessas pessoas; e assim por
+diante.
+
+Da mesma forma, Júpiter estava associado em geral a advogados, sacerdotes,
+estudiosos e comerciantes de tecidos; mas, se fosse conjunto a um planeta
+maligno, representaria patifes, embusteiros e bêbados.
+Marte indicava soldados (ou, se num signo aquático, marinheiros de navios
+de guerra), pedreiros, médicos, ferreiros, carpinteiros, cozinheiros e
+alfaiates; mas, se aflito com Mercúrio ou a Lua, denotava a presença de
+ladrões. O Sol implicava a ação de reis, ourives e cunhadores; mas, se
+aflito por um planeta maligno, denotava impostores. Vênus introduzia
+músicos, bordadeiras e fornecedores de todo tipo de luxo; mas, se aflita,
+prostitutas e valentões. Mercúrio introduzia astrólogos, filósofos,
+matemáticos, estadistas, mercadores, viajantes, homens de intelecto e
+artesãos cultos; mas, se aflito, significava a presença de rábulas,
+procuradores, ladrões, mensageiros,
+%%%\PG----File: 301.png-----------------------------------------------------
+lacaios e servos. Por fim, a presença da Lua
+introduzia marinheiros e aqueles envolvidos em ofícios inferiores\index
+{PlanetsS@\nobreak--- Signification of|)}.
+
+\phantomsection
+\addcontentsline{toc}{subsection}{Os signos zodiacais e seus significados}
+Passo agora à influência e posição dos signos zodiacais\index
+{Zodiac, Signs in Astrology}.
+No que diz respeito à primeira casa, o signo do zodíaco ali presente era
+ainda mais importante do que
+o planeta ou os planetas ali situados, pois era uma das indicações mais importantes
+sobre a duração da vida.
+
+Cada signo estava associado a certas partes do corpo---\Eg\
+Áries influenciava a cabeça, o pescoço e os ombros---e essa parte do
+corpo era afetada de acordo com a casa em que o signo se encontrava. Além
+disso, cada signo estava associado a certos países e conectava os assuntos
+da casa em que o signo estava situado a esses países: \Eg\ Áries estava
+associado especialmente a eventos na Inglaterra, França, Síria, Verona,
+Nápoles etc.
+
+O signo na primeira casa determinava também o caráter e a aparência do
+nativo\footnote
+{Raphael, pp. 61--69.}. Assim, o caráter de um nativo
+nascido sob Áries (\textit{m}) era passional; sob Touro (\textit{f}) era
+obtuso e cruel; sob Gêmeos (\textit{m}) era ativo e engenhoso;
+sob Câncer (\textit{f}) era fraco e submisso; sob Leão (\textit{m}) era
+generoso, resoluto e ambicioso; sob Virgem (\textit{f}) era sórdido e
+mesquinho; sob Libra (\textit{m}) era amoroso e agradável; sob Escorpião
+(\textit{f}) era frio e reservado; sob Sagitário (\textit{m}) era
+generoso, ativo e animado; sob Capricórnio (\textit{f}) era fraco e
+limitado; sob Aquário (\textit{m}) era honesto e estável; e sob Peixes
+(\textit{f}) era fleumático e efeminado.
+
+Além disso, os signos eram considerados alternadamente masculinos e
+femininos, conforme indicado acima pelas letras \textit{m} ou \textit{f}
+colocadas após cada signo. Um signo masculino é afortunado, e todos os
+planetas situados na mesma casa têm sua boa influência tornada mais
+potente por isso e sua influência desfavorável mitigada.
+Mas todos os signos femininos são infelizes: seu efeito direto é maléfico,
+e tendem a anular toda a boa influência de qualquer planeta que aflitam
+(\IE\ com o qual estejam conectados), e a aumentar todas as suas
+influências maléficas, ao mesmo tempo que introduzem um elemento
+%%%\PG----File: 302.png------------------------------------------------------
+de inconstância na casa e frequentemente transformam boas influências em
+malignas. O efeito preciso de cada signo era diferente sobre cada
+planeta\index{HoroscopesRulesRead@\nobreak--- Rules to read|)}.
+
+\phantomsection
+\addcontentsline{toc}{section}{A inutilidade das regras}
+Creio que o relato acima é suficiente para permitir ao leitor formar uma
+ideia geral da maneira pela qual um horóscopo era traçado e interpretado,
+e não me proponho a entrar em maiores detalhes. Isso é ainda menos
+necessário porque as regras---especialmente no que diz respeito à
+importância relativa a ser atribuída a vários planetas quando sua
+influência era conflitante---eram tão vagas que os astrólogos tinham
+pouca dificuldade em encontrar no horóscopo de um cliente qualquer fato
+sobre sua vida de que tivessem informação ou qualquer traço de caráter que
+suspeitassem que ele possuísse.
+
+Que essa vagueza era utilizada por charlatães é notório, mas sem dúvida
+muitos astrólogos dela se valeram com toda honestidade, consciente ou
+inconscientemente. Deve-se lembrar também que as regras foram
+estabelecidas numa época em que os homens não tinham familiaridade com
+nenhuma ciência exata, com a possível exceção da matemática, e ainda que,
+se a astrologia tivesse sido reduzida a uma série de regras inflexíveis
+aplicáveis a todos os horóscopos, o número de fracassos em prever
+corretamente o futuro teria levado rapidamente ao reconhecimento da tolice
+da arte. Como estava, os fracassos eram frequentes e conspícuos o
+suficiente para abalar a fé da maioria dos homens pensantes. Além disso,
+era comum observar que os astrólogos não demonstravam maior perspicácia ao
+enfrentar as dificuldades da vida do que seus vizinhos, enquanto não eram
+nem mais ricos, nem mais sábios, nem mais felizes por seu suposto
+conhecimento. Mas embora tais observações fossem justificadas pela razão,
+eram frequentemente esquecidas em tempos de dificuldade e perigo. Uma
+previsão do futuro e a promessa de aconselhamento definitivo sobre o
+melhor curso de ação, revelado pelos próprios corpos celestes, apelavam
+aos mais fortes desejos de todos os homens, e foi com relutância que a
+futilidade do conselho foi gradualmente reconhecida.
+
+As objeções ao esquema haviam sido claramente expostas por vários
+escritores clássicos. Cícero\index{Cicero on Astrology}\footnote
+{Cícero, \textit{De Divinatione}, \textsc{ii}, 42. N.~do~T.: a passagem sobre Pompeu, Crasso e César parece estar em \textsc{ii}, 47 (§99).} assinalou que nenhuma
+%%%\PG----File: 303.png------------------------------------------------------
+das previsões feitas para Pompeu\index{Pompey}, Crasso\index{Crassus}
+e César\index{Caesar, Julius}\index{Julius Caesar} havia sido
+verificada por suas vidas subsequentes, e acrescentou que não se pode
+supor que os planetas, estando a distâncias quase infinitas, nos afetem.
+Ele também aludiu ao fato, ressaltado especialmente por
+Plínio\index{Pliny}\footnote
+{Plínio, \textit{Historia Naturalis}, \textsc{vii}, 49; \textsc{xxix}, 1.},
+de que os horóscopos de gêmeos são praticamente idênticos, embora suas
+trajetórias sejam frequentemente muito diferentes---ou, como Plínio disse,
+a cada hora, em cada parte do mundo, nascem senhores e escravos, reis e
+mendigos.
+
+A esta última e óbvia crítica, os astrólogos respondiam citando a
+anedota de Públio Nigídio Fígulo\index
+{Figulus on Astrology}\index{Nigidius on Astrology}, um
+célebre astrólogo romano da época de Júlio César. Diz-se que quando um
+oponente da arte apresentou como objeção os diferentes destinos de pessoas
+nascidas em dois instantes sucessivos, Nigídio lhe pediu que fizesse duas
+marcas contíguas numa roda de oleiro que girava rapidamente perto deles.
+Ao parar a roda, as duas marcas foram encontradas muito afastadas uma da
+outra. Nigídio recebeu o cognome de Fígulo, o oleiro, em lembrança dessa
+história; mas seu argumento, diz Santo Agostinho\index{Augustine on Astrology}\footnote
+{Santo Agostinho, \textit{De Civitate Dei}, liv.~\textsc{v}, cap.~iii;
+\textit{Opera omnia}, ed.\ Migne, vol.~\textsc{vii}, p.~143.}, que nos
+transmite a narrativa, era tão frágil quanto a louça fabricada pela roda.
+
+Por outro lado, Sêneca\index{Seneca on Astrology} e Tácito\index
+{Tacitus on Astrology} podem ser citados como sendo no geral favoráveis
+às pretensões da astrologia, embora ambos reconhecessem que ela estava
+misturada com desonestidade e fraude. Um exemplo de previsão bem-sucedida
+apresentado pelo segundo desses escritores\footnote
+{\textit{Annales}, \textsc{vi}, 22: citado por Whewell\index{Whewell, W.},
+\textit{History of the Inductive Sciences}, vol.~\textsc{i}, p.~313. N.~do~T.: a história de Trasilo está em \textsc{vi}, 20--21; em \textsc{vi}, 22, Tácito discute o destino e a astrologia.}
+pode ser usado mais corretamente como uma ilustração de como os
+praticantes comuns da arte variavam suas previsões para servir a seus
+clientes e a si mesmos. A história trata da primeira apresentação do
+astrólogo Trasilo\index{Thrasyllus on Astrology} ao imperador
+Tibério\index{Tiberius on Astrology}. Os que eram trazidos a Tibério por
+algum assunto importante eram admitidos a uma audiência num aposento
+situado num alto penhasco na ilha
+%%%\PG----File: 304.png------------------------------------------------------
+de Capri. Chegavam a esse lugar por um caminho estreito suspenso sobre o
+mar,
+acompanhados de um único liberto de grande força física; e no retorno, se
+o imperador tivesse concebido alguma dúvida sobre sua fidelidade, um único
+golpe enterrava o segredo e sua vítima no oceano. Depois que Trasilo
+havia, naquele retiro, exposto os resultados de sua arte no que dizia
+respeito ao imperador, este perguntou ao astrólogo se havia calculado
+quanto tempo ele mesmo tinha para viver. O astrólogo examinou o aspecto
+dos astros e, enquanto o fazia, mostrou, conforme a narrativa relata,
+hesitação, alarme, terror crescente, e por fim declarou que a hora
+presente era para ele crítica, talvez fatal. Tibério\index{Tiberius on Astrology}
+o abraçou e disse-lhe que ele estava certo em supor que havia estado em
+perigo, mas que dele escaparia; e o fez doravante seu conselheiro de
+confiança. Mas Trasilo\index{Thrasyllus on Astrology} teria sido um
+astrólogo muito medíocre se não tivesse previsto tal pergunta e preparado
+uma resposta que julgasse adequada ao caráter de seu patrono.
+
+Uma história algo semelhante é narrada\footnote
+{\textit{Personal Characteristics from French History}, pelo Barão
+F.~Rothschild\index{Rothschild, F.},
+Londres, 1896, p.~10. A história foi introduzida por Sir Walter
+Scott\index{Scott, Sir Walter} em Quentin Durward (cap.~\textsc{xv}).}
+sobre Luís~XI\index{Louis XI of France} da França.
+Ele mandou chamar um famoso astrólogo cuja morte planejava, e
+pediu-lhe que demonstrasse sua habilidade prevendo seu próprio futuro. O
+astrólogo respondeu que seu destino era incerto, mas estava tão
+inseparavelmente entrelaçado ao de seu interlocutor que este lhe
+sobreviveria apenas algumas horas; diante disso, o supersticioso monarca
+não só o dispensou ileso, como tomou providências para garantir sua
+segurança subsequente. A mesma anedota é também relatada de um estudante
+escocês que, sendo capturado por piratas argelinos, previu ao Sultão que
+seus destinos eram tão entrelaçados que ele precederia o Sultão na morte
+por apenas algumas semanas. Isso pode ter sido bom o suficiente para um
+bárbaro, mas com um monarca civilizado provavelmente seria, na maioria dos
+casos, menos eficaz---e certamente menos artístico---do que a resposta de
+Trasilo.
+
+%%%\PG----File: 305.png------------------------------------------------------
+\medskip
+\phantomsection
+\addcontentsline{toc}{section}{Casos notáveis de horoscopia}
+Posso concluir mencionando alguns casos notáveis de horoscopia.
+
+\phantomsection
+\addcontentsline{toc}{subsection}{A previsão de Lilly da Grande Peste
+e do Grande Incêndio}
+Entre os exemplos mais bem-sucedidos de horoscopia enumerados por
+Raphael\footnote
+{\textit{Manual of Astrology}, p.~37.} há um de W.~Lilly\index
+{Lilly on Astrology}, dado em sua \textit{Monarchy
+or No Monarchy}, publicada em 1651, no qual ele previa uma praga em
+Londres tão terrível que o número de mortes excederia o número de caixões
+e sepulturas, a ser seguida por ``um fogo exorbitante''. A previsão foi
+amplamente verificada em 1665 e 1666. Na verdade, o sucesso de Lilly foi
+embaraçoso, pois o Comitê da Câmara dos Comuns, reunido para investigar as
+causas do incêndio e que em última análise o atribuiu aos papistas, achou
+que ele devia saber mais sobre o assunto do que estava disposto a declarar,
+e em 25 de outubro de 1666 o convocou a depor. Posso acrescentar que Lilly
+se mostrou à altura de seus interrogadores.
+
+\phantomsection
+\addcontentsline{toc}{subsection}{O palpite de Flamsteed}
+Um exemplo ainda mais curioso de um golpe de sorte é relatado de
+Flamsteed\index{Flamsteed on Astrology}\footnote
+{A história, embora num contexto ligeiramente diferente, consta em
+\textit{The London Chronicle}, 3 de dezembro de 1771, e lá se afirma que
+Flamsteed
+atribuiu o resultado à ação direta do diabo.},
+o primeiro Astrônomo Real. Diz-se que uma velha senhora que havia perdido
+alguns pertences cansou Flamsteed com seus pedidos insistentes para que ele
+usasse seu observatório para encontrá-los. Por fim, esgotado
+com suas importunações, ele decidiu mostrar-lhe a tolice de sua demanda
+fazendo uma previsão e, depois que ela a constatasse falsa, explicar-lhe
+mais uma vez que nada mais se poderia esperar. Assim, ele desenhou círculos e
+quadrados ao redor de um ponto que representava a casa dela e os preencheu
+com toda sorte de símbolos místicos. De repente, cravando a bengala no
+chão, disse: ``Cave aqui e a senhora os encontrará.'' A velha senhora cavou no
+local assim indicado e encontrou seus pertences; e pode-se conjeturar que
+ela acreditou na astrologia pelo resto de sua vida.
+
+Talvez a crença de que o observatório real foi construído para tais fins
+ainda seja mantida, pois De~Morgan\index
+{DeMorgan@De Morgan, A.}, escrevendo em
+1850, diz que ``pessoas ainda enviam a Greenwich para ter suas
+%%%\PG----File: 306.png-------------------------------------------------------
+fortunas reveladas, e num caso um jovem escreveu para saber quem seria
+sua esposa e quanto deveria remeter de honorários.''
+
+É mais fácil dar exemplos de sucesso em horoscopia do que de
+fracasso. Não apenas todas as previsões ambíguas são consideradas
+bem-sucedidas, mas é notório que as profecias verificadas pelo curso
+subsequente dos acontecimentos são lembradas e citadas, enquanto os
+exemplos muito mais numerosos em que as profecias foram refutadas são
+esquecidos ou passados em silêncio.
+
+\phantomsection
+\addcontentsline{toc}{subsection}{O horóscopo de Eduardo VI por Cardano}
+Como exemplos excepcionalmente bem autenticados de fracassos, posso
+mencionar os doze casos reunidos por Cardano\index{Cardan|(} em seu
+\textit{Geniturarum Exempla}. São bons exemplos porque Cardano não era
+apenas o astrólogo mais eminente de seu tempo, mas era um homem de
+ciência, e talvez não seja excessivo dizer que estava acostumado a um
+pensamento rigoroso; além disso, tanto quanto posso julgar, era
+perfeitamente honesto em sua crença na astrologia. Para os leitores em
+língua inglesa, o mais interessante desses casos é o horóscopo de
+Eduardo~VI\index{Edward VI|(} da Inglaterra, tanto mais que Cardano deixou
+um relato completo do assunto e entrou nos motivos de seu fracasso em
+prever a morte de Eduardo.
+
+Para mostrar como Cardano chegou a se envolver no caso, devo
+explicar que em 1552 Cardano foi à Escócia para tratar de João
+Hamilton\index{Hamilton, Archbishop}, o arcebispo de St~Andrews, que
+estava doente com asma e hidropisia e sobre cujo tratamento os médicos
+haviam discordado\footnote
+{Felizmente deixaram volumosos relatórios sobre o caso e o tratamento
+adequado. O único ponto em que havia acordo geral era que o fleuma, em
+vez de ser expectorado, se acumulava no cérebro de Sua Graça, e que com
+isso as operações do intelecto estavam comprometidas. Cardano era
+celebrado por seu sucesso em doenças pulmonares, e seus remédios foram
+razoavelmente bem-sucedidos na cura da asma. Seus honorários foram de
+$500$ coroas para despesas de viagem desde Pávia, $10$ coroas por dia, e
+o direito de atender outros pacientes; o arcebispo de fato lhe deu $2300$
+coroas em dinheiro e numerosos presentes em espécie; seus honorários de
+outras pessoas durante o mesmo período devem ter somado aproximadamente
+um valor igual (ver \textit{De Libris Propriis} de Cardano, ed.\ 1557,
+pp.~159--175; \textit
+{Consilia Medica}, \textit{Opera}, vol.~\textsc{ix}, pp.~124--148;
+\textit{De Vita Propria}, ed.\ 1557, pp.~138, 193 \etseq).}.
+Em seu retorno por
+%%%\PG----File: 307.png-------------------------------------------------------
+Londres, Cardano hospedou-se com Sir John Cheke\index{Cheke, Sir John}, o
+Professor de Grego em Cambridge, que era tutor do jovem rei. Seis meses
+antes, Eduardo havia sido acometido de sarampo e varíola, o que havia
+tornado sua saúde ainda mais fraca do que antes. Os tutores do rei
+estavam especialmente ansiosos para saber quanto tempo ele viveria, e
+pediram a Cardano que traçasse o mapa natal de Eduardo com particular
+atenção a esse ponto.
+
+O italiano foi recebido em audiência em outubro, da qual escreveu um
+relato completo em seu diário, citado no \textit{Geniturarum
+Exempla}. O rei, diz ele\footnote
+{Cito da tradução de Morley\index{Morley on Cardan}, vol.~\textsc{ii},
+p.~135 \etseq}, era ``de estatura um pouco abaixo da mediana, de rosto
+pálido, olhos cinzentos, aspecto grave, decoroso e belo. Tinha antes
+uma compleição débil do que doenças fixas, e uma omoplata um tanto
+saliente.'' Mas, continua ele, era um garoto de extraordinário engenho e
+promessa. Tinha então apenas quinze anos e já era versado em música e
+dialética, dominava o latim, o inglês e o francês, e era razoavelmente
+proficiente
+%%%\PG----File: 308.png------------------------------------------------------
+em grego, italiano e espanhol. ``Enchia de altíssima expectativa todo
+homem bom e letrado, por seu engenho e suavidade de modos\textellipsis.
+Quando se exigia uma gravidade régia, dir-se-ia estar diante de um homem
+idoso, mas era brando e afável como convinha à sua idade. Tocava lira,
+zelava pelos assuntos públicos, era liberal de espírito, e nessas
+qualidades emulava seu pai\index
+{Henry VIII of England}, que, ao procurar ser [demasiado] bom, acabou
+parecendo mau.'' E em outro trecho\footnote{\textit{De Rerum Varietate}, p.~285.}
+o descreve como ``aquele menino de maravilhosas esperanças.'' Ao final da
+audiência, Cardano pediu licença para dedicar a Eduardo uma obra em que
+então trabalhava. Perguntado sobre o assunto da obra, Cardano respondeu
+que começava mostrando a causa dos cometas. A conversa subsequente, se
+relatada corretamente, revela bom senso e considerável habilidade lógica
+da parte do jovem rei.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{./images/illus307}%
+\index{EdwardHoro@\protect\nobreak--- Horoscope of}%
+\index{HoroscopesExample@\protect\nobreak--- Example of}
+\caption{Fac-símile do horóscopo de Eduardo~VI traçado por Cardano.}
+\label{fig:eduardo}
+\end{figure}
+
+Reproduzi na Figura~\ref{fig:eduardo} um fac-símile do desenho original de
+Cardano do horóscopo de Eduardo. O horóscopo foi traçado e lido com
+cuidado incomum. Não preciso citar os detalhes minuciosos sobre o caráter
+e a carreira subsequente de Eduardo, mas obviamente as previsões foram
+fundadas nas impressões derivadas da entrevista acima mencionada. A
+conclusão sobre a duração de sua vida foi que ele certamente viveria além
+da meia-idade, embora após a idade de 55 anos, 3 meses e
+17 dias várias doenças viriam a acometê-lo\footnote
+{\textit{Geniturarum Exempla}, p.~19.}.
+
+Em julho do ano seguinte o rei morreu\index{Edward VI|)}, e Cardano sentiu a
+necessidade, para sua reputação, de explicar a causa de seu erro.
+O título de seu ensaio é \emph{Quae post consideravi de
+eodem}\footnote{\Ibid, p.~23.}.
+Em essência, sua explicação é que o destino de uma natividade fraca nunca
+pode ser previsto a partir de um único horóscopo, e que para ter assegurado o
+sucesso ele teria de ter traçado o mapa natal de cada pessoa com quem
+Eduardo tivesse tido contato íntimo; e, na falta das informações
+necessárias para isso, o horóscopo só poderia ser considerado uma
+previsão provável\index{Cardan|)}.
+
+%%%\PG----File: 309.png------------------------------------------------------
+Este era o argumento geralmente apresentado para explicar o insucesso.
+Uma defesa melhor teria sido aquela apresentada por
+Raphael\footnote{\textit{The Familiar Astrologer}, Londres, 1832, p.~248.}
+e por Southey\index{Southey on Astrology}\footnote
+{\textit{The Doctor}, cap.~92.}---que poderiam existir outros planetas
+desconhecidos pelo astrólogo que haviam influenciado o horóscopo---mas não
+creio que os astrólogos medievais tenham apresentado essa razão para o
+fracasso\footnote{N.~do~T.: a hipótese tornou-se prática: depois das descobertas de Urano (1781), Netuno (1846) e Plutão (1930), os astrólogos incorporaram esses corpos aos mapas, sem que as previsões antigas fossem revistas.}.
+
+Não aludi aos vários recursos acessórios da arte, mas os astrólogos tão
+frequentemente reivindicavam o poder de evocar espíritos\index{Spirits, Raising}
+que talvez se me perdoe a observação de que creio que algumas das mais
+importantes e elaboradas dessas ilusões eram realizadas não raramente por
+meio de uma lanterna mágica, cujas imagens eram às vezes projetadas sobre
+um espelho e outras vezes sobre uma densa nuvem de fumaça, que fazia as
+imagens se moverem e por fim desaparecerem de maneira fantástica, passível
+de muitas explicações\footnote
+{Ver \Eg\ a vida de Cellini\index{Cellini}, cap.~\textsc{xiii},
+tradução de Roscoe, pp.~144--146. Ver também \textit{Letters on Natural
+Magic} de Sir David Brewster\index{Brewster, Sir David}.}.
+
+Concluiria repetindo mais uma vez que, embora a prática da astrologia
+estivesse tão frequentemente associada a uma charlatanice desavergonhada,
+não se deve esquecer que quase todos os
+médicos e homens de ciência na Europa medieval eram astrólogos. Esses
+observadores não consideravam que suas regras estivessem definitivamente
+estabelecidas, e laboriosamente reuniram grande parte das evidências
+astronômicas que haveriam de esmagar sua arte. Assim, embora nunca tenha
+havido uma época em que a astrologia não fosse praticada por patifes,
+houve um período de desenvolvimento intelectual em que foi honestamente
+aceita como uma ciência difícil, porém real.
+
+\subsection*{Nota do tradutor}
+\paragraph{Equador e eclíptica.} São dois círculos máximos da esfera
+celeste que não devem ser confundidos. O \emph{equador celeste} é a
+projeção do equador da Terra no céu, perpendicular ao eixo de rotação: no
+movimento diurno, todas as estrelas descrevem círculos paralelos a ele, e
+para um dado lugar ele ocupa sempre a mesma posição em relação ao
+horizonte, cortando-o nos pontos Leste e Oeste. A \emph{eclíptica} é o
+caminho aparente do Sol entre as estrelas ao longo do ano, isto é, o plano
+da órbita da Terra visto do céu; a Lua e os planetas andam sempre perto
+dela, e a faixa de alguns graus em torno dela é o zodíaco. Os dois
+círculos formam um ângulo de cerca de $23{,}4^{\circ}$, a inclinação do
+eixo da Terra, e cortam-se nos equinócios: o ponto vernal ($0^{\circ}$ de
+Áries) e o ponto de $0^{\circ}$ de Libra. Os solstícios ($0^{\circ}$ de
+Câncer e de Capricórnio) são os pontos da eclíptica mais afastados do
+equador. Ao equador referem-se a ascensão reta e a declinação; à
+eclíptica, a longitude e a latitude eclípticas, com que se medem os signos.
+Por ser inclinada, a eclíptica muda de posição em relação ao horizonte
+enquanto o céu gira, e é por isso que divisões iguais do equador, como as
+de Regiomontano, produzem casas desiguais na eclíptica
+(Figura~\ref{fig:esfera}).
+
+\paragraph{As casas.} Nenhum dos sistemas de casas de uso corrente
+emprega círculos máximos que passam pelo zênite (estes são os círculos
+verticais, que dividiriam o horizonte em setores de azimute). Os sistemas
+medievais e renascentistas mais comuns, como os de Campano e de
+Regiomontano, usam círculos máximos que passam pelos pontos norte e sul do
+horizonte: o primeiro divide em doze partes iguais o primeiro vertical (o
+círculo que passa pelo zênite e pelos pontos leste e oeste); o segundo
+divide o equador celeste. O próprio Raphael, fonte principal do autor,
+usava o sistema de Plácido, no qual as cúspides são obtidas dividindo em
+três partes iguais o tempo que cada grau da eclíptica leva para ir do
+horizonte ao meridiano, de modo que as casas não têm extensões iguais. A Figura~\ref{fig:sistemas} compara esses sistemas: na descrição do autor~(a), as cúspides passam todas pelo zênite e a casa~1 fica ao lado do Leste, voltada para o Norte; em Campano~(b) e Regiomontano~(c), elas passam pelos pontos Norte e Sul, o horizonte é a cúspide da casa~1, que fica logo abaixo dele, a Leste, e o meridiano é a cúspide da casa~10.
+
+\paragraph{Signos e constelações.} Os signos são setores de $30^{\circ}$
+da eclíptica contados a partir do ponto vernal, a posição do Sol no
+equinócio de março. Por causa da precessão dos equinócios, descoberta por
+Hiparco, esse ponto recua cerca de $1^{\circ}$ a cada 72 anos em relação
+às estrelas. Desde a Antiguidade, os signos deslocaram-se quase um
+signo inteiro (cerca de $24^{\circ}$) em relação às constelações de mesmo
+nome: quem ``é de Áries'' nasceu, em geral, com o Sol na constelação de
+Peixes.
+
+\paragraph{Testes científicos.} A conclusão do autor foi confirmada por
+testes controlados no século~XX. Num teste duplo-cego publicado na
+\textit{Nature} em 1985, Shawn Carlson~\cite{carlson1985} pediu a astrólogos que
+associassem mapas natais a perfis de personalidade obtidos por
+questionário; eles não se saíram melhor que o acaso. O argumento dos
+gêmeos, de Cícero e Plínio, também foi testado: Geoffrey Dean e Ivan Kelly~\cite{deankelly2003} analisaram mais de 2000 ``gêmeos de tempo'', pessoas
+nascidas com poucos minutos de diferença e acompanhadas desde o
+nascimento, e não encontraram semelhanças maiores que as esperadas ao
+acaso em dezenas de variáveis de personalidade, aptidão e saúde.
+
+\paragraph{Os estudos de Gauquelin.} O caso mais discutido é o do
+psicólogo francês Michel Gauquelin (1928--1991)~\cite{gauquelin1955}. Ao estudar dezenas de
+milhares de datas de nascimento, ele não encontrou nenhum efeito dos
+signos, dos aspectos ou das casas da astrologia tradicional, que
+rejeitava. Afirmou, porém, que profissionais eminentes nasciam com
+frequência acima da esperada quando certos planetas acabavam de nascer ou
+de culminar: Marte para campeões esportivos (o ``efeito Marte''), Júpiter
+para atores, Saturno para cientistas. No caso de Marte, a frequência
+encontrada nesses ``setores-chave'' foi de cerca de 22\%, contra os 17\%
+esperados ao acaso. As tentativas de replicação deram resultados
+discutidos: um comitê belga (o Comitê Para) obteve um efeito semelhante
+em 1967, mas contestou o cálculo da frequência esperada; um teste com
+atletas americanos conduzido pelo CSICOP no fim dos anos 1970~\cite{kurtz1979} não achou efeito, mas a condução do estudo foi muito criticada, inclusive por um de
+seus próprios membros. O teste mais cuidadoso, feito pelo comitê francês
+CFEPP com mais de mil campeões e publicado em 1996~\cite{benski1996}, também não encontrou o
+efeito. O psicólogo alemão Suitbert Ertel continuou a defendê-lo~\cite{ertel1996},
+associando-o ao grau de eminência dos atletas, mas análises posteriores,
+sobretudo de Geoffrey Dean, atribuem os resultados positivos a vieses na
+seleção dos dados, à exclusão de campeões menos famosos e possivelmente à
+alteração, pelos próprios pais, das horas de nascimento registradas no
+século~XIX. Hoje a posição predominante é a de que o efeito Marte não foi
+confirmado. Os dados de Gauquelin, no entanto, foram publicados e
+continuam disponíveis para reanálise.
+
+\begin{figure}[!htb]
+\centering
+\resizebox{\columnwidth}{!}{%
+\input{images/casas_sistemas.tikz}%
+}
+\caption{Cúspides (linhas finas) e casa~1 (sombreada) na esfera celeste, com o
+horizonte em preto, o zênite~Z e os pontos cardeais N, S, L e O; o
+equador aparece em vermelho e P é o polo celeste (latitude $50^{\circ}$\,N).
+Arcos tracejados estão na face oculta.}
+\label{fig:sistemas}
+\end{figure}
+
+\nocite{gutenberg26839}
+
+\bibliography{historia}
+
+\bigskip
+
+% Mini bios
+% Seja informal e divertido
+% Prefira fotos com fundo branco
+\begin{wrapfigure}{L}{1.7cm}
+	\vspace{-10pt}
+	\centering
+	\includegraphics[width=2cm]{./images/rouse-ball.jpg}
+\end{wrapfigure}\noindent
+Walter William Rouse Ball (1850--1925) foi matemático, historiador da
+matemática e \emph{fellow} do Trinity College, em Cambridge. Além das
+\textit{Mathematical Recreations and Essays}, um clássico da matemática
+recreativa reeditado até hoje, escreveu \textit{A Short Account of the
+History of Mathematics} e uma história do ensino de matemática em
+Cambridge. Era também mágico amador e fundou o Pentacle Club, a sociedade
+de mágicos da universidade.
+
+% TODO: minibiografia do tradutor
+
+\end{document}
